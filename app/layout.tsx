@@ -13,14 +13,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Viventa | Rentas y ventas en Salta",
-  description: "Encontrá propiedades para alquilar o comprar directamente en Salta.",
+  applicationName: "Viventa",
+  title: "Viventa | Encontrá propiedades en Salta",
+  description: "Explorá alquileres y propiedades en venta en Salta Capital. Compará avisos de distintos sitios y contactá en su fuente original.",
+  openGraph: {
+    title: "Viventa | Encontrá propiedades en Salta",
+    description: "Una búsqueda simple de alquileres y propiedades en venta en Salta Capital.",
+    locale: "es_AR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="es-AR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
