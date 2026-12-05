@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" fill="none">
+  <rect width="900" height="580" rx="22" fill="#F6F2F7"/>
+  <g stroke="#75627D" stroke-width="8" stroke-linecap="square">
+    <path d="M92 74h716v432H92z"/>
+    <path d="M92 315h264V74M356 315h230V74M586 315h222M586 506V315M356 506V315"/>
+    <path d="M92 315h62m80 0h44M356 210h52m75 0h53M586 315h68m79 0h75M586 416h58m81 0h83M356 407h80m80 0h70"/>
+  </g>
+  <g fill="#A996B0" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">
+    <text x="225" y="188">DORMITORIO</text>
+    <text x="470" y="188">DORMITORIO</text>
+    <text x="696" y="188">ESTAR</text>
+    <text x="220" y="425">COCINA</text>
+    <text x="470" y="425">COMEDOR</text>
+    <text x="696" y="425">DORMITORIO</text>
+  </g>
+  <g fill="#D9CFDE">
+    <rect x="114" y="96" width="70" height="20" rx="4"/>
+    <rect x="385" y="96" width="70" height="20" rx="4"/>
+    <rect x="616" y="96" width="70" height="20" rx="4"/>
+    <rect x="114" y="460" width="70" height="20" rx="4"/>
+    <rect x="385" y="460" width="70" height="20" rx="4"/>
+    <rect x="616" y="460" width="70" height="20" rx="4"/>
+  </g>
+</svg>
