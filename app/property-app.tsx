@@ -220,6 +220,10 @@ export default function PropertyApp() {
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
   const [activeFilter, setActiveFilter] = useState<"all" | "rent" | "sale">("all");
   const [query, setQuery] = useState("");
+  const [propertyTypeFilter, setPropertyTypeFilter] = useState("all");
+  const [bedroomFilter, setBedroomFilter] = useState(0);
+  const [currencyFilter, setCurrencyFilter] = useState("all");
+  const [maxPriceFilter, setMaxPriceFilter] = useState("");
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
@@ -404,8 +408,17 @@ export default function PropertyApp() {
     const matchesOperation = activeFilter === "all" || property.operation === activeFilter;
     const search = query.trim().toLocaleLowerCase("es-AR");
     const matchesQuery = !search || `${property.title} ${property.neighborhood} ${property.property_type} ${property.address}`.toLocaleLowerCase("es-AR").includes(search);
-    return matchesOperation && matchesQuery;
-  }), [activeFilter, properties, query]);
+    const matchesType = propertyTypeFilter === "all" || property.property_type.toLocaleLowerCase("es-AR") === propertyTypeFilter;
+    const matchesBedrooms = !bedroomFilter || property.bedrooms >= bedroomFilter;
+    const matchesCurrency = currencyFilter === "all" || property.currency === currencyFilter;
+    const matchesMaxPrice = !maxPriceFilter || (currencyFilter !== "all" && property.price <= Number(maxPriceFilter));
+    return matchesOperation && matchesQuery && matchesType && matchesBedrooms && matchesCurrency && matchesMaxPrice;
+  }), [activeFilter, bedroomFilter, currencyFilter, maxPriceFilter, properties, propertyTypeFilter, query]);
+
+  function handlePropertySearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    document.getElementById("propiedades")?.scrollIntoView({ behavior: "smooth" });
+  }
 
   function showAuth(mode: "login" | "signup" = "signup") {
     setAuthMode(mode);
@@ -611,17 +624,18 @@ export default function PropertyApp() {
                 <span className="mt-2 block text-[#cbb5d8]">empieza acá.</span>
               </h1>
               <p className="mt-5 max-w-[520px] text-[16px] leading-7 text-white/75">
-                Propiedades seleccionadas en Salta, con planos, ubicación clara y contacto directo con quien publica.
+                Encontrá un hogar en Salta con información clara, espacios para explorar y contacto sin vueltas.
               </p>
-              <a href="#propiedades" className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-bold text-[#684a7c] no-underline transition-colors hover:bg-[#f1ecf7]">
-                Explorar propiedades <Icon name="arrow" size={16} />
-              </a>
+              <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-white/75">
+                <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} /> Especialistas en Salta</span>
+                <span>Planos · Ubicación · Contacto</span>
+              </div>
             </div>
             <div className="hidden justify-end lg:flex">
               <div className="max-w-[350px] rounded-[26px] border border-white/20 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-md">
                 <div className="flex items-center gap-3">
                   <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#cbb5d8]/20 text-[#e5d5ed]"><Icon name="home" size={21} /></span>
-                  <div><p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-white/60">Encontrá con confianza</p><p className="mt-1 text-[17px] font-bold">Todo lo que importa, a la vista.</p></div>
+                  <div><p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-white/60">Elegí con confianza</p><p className="mt-1 text-[17px] font-bold">Tu búsqueda, mejor acompañada.</p></div>
                 </div>
                 <div className="mt-5 space-y-3">
                   {["Planos para imaginar cada espacio", "Ubicación y contacto del anunciante", "Reseñas entre propietarios e inquilinos"].map((item) => (
@@ -635,31 +649,89 @@ export default function PropertyApp() {
           </div>
         </section>
 
+        <section aria-label="Buscador de propiedades" className="relative z-10 mx-auto -mt-8 max-w-[1240px] px-5 lg:px-8">
+          <form onSubmit={handlePropertySearch} className="rounded-[22px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ecef] pb-4">
+              <div className="flex flex-wrap gap-1 rounded-xl bg-[#f7f5f8] p-1" aria-label="Operación">
+                {[
+                  { id: "all", label: "Todas" },
+                  { id: "sale", label: "Comprar" },
+                  { id: "rent", label: "Alquilar" },
+                ].map((operation) => (
+                  <button
+                    key={operation.id}
+                    type="button"
+                    onClick={() => setActiveFilter(operation.id as typeof activeFilter)}
+                    aria-pressed={activeFilter === operation.id}
+                    className={`rounded-lg px-4 py-2 text-[12px] font-bold transition-colors ${activeFilter === operation.id ? "bg-[#684a7c] text-white shadow-sm" : "text-[#716a75] hover:text-[#684a7c]"}`}
+                  >
+                    {operation.label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-[11px] font-semibold text-[#93899a]">Explorá opciones en Salta Capital</span>
+            </div>
+            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-[1.2fr_.9fr_.7fr_.65fr_1fr_auto] xl:items-end">
+              <label className="form-label">
+                Barrio o zona
+                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#e8e1e9] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
+                  <Icon name="pin" size={17} />
+                  <input aria-label="Barrio o zona" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Tres Cerritos" className="w-full border-0 bg-transparent text-[13px] font-medium text-[#292330] outline-none placeholder:text-[#a79dac]" />
+                </span>
+              </label>
+              <label className="form-label">Tipo de propiedad
+                <select value={propertyTypeFilter} onChange={(event) => setPropertyTypeFilter(event.target.value)} className="form-input">
+                  <option value="all">Todos los tipos</option>
+                  <option value="casa">Casa</option>
+                  <option value="departamento">Departamento</option>
+                  <option value="ph">PH</option>
+                  <option value="terreno">Terreno</option>
+                </select>
+              </label>
+              <label className="form-label">Dormitorios
+                <select value={bedroomFilter} onChange={(event) => setBedroomFilter(Number(event.target.value))} className="form-input">
+                  <option value={0}>Cualquiera</option>
+                  <option value={1}>1 o más</option>
+                  <option value={2}>2 o más</option>
+                  <option value={3}>3 o más</option>
+                  <option value={4}>4 o más</option>
+                </select>
+              </label>
+              <label className="form-label">Moneda
+                <select value={currencyFilter} onChange={(event) => setCurrencyFilter(event.target.value)} className="form-input">
+                  <option value="all">Cualquiera</option>
+                  <option value="ARS">Pesos argentinos</option>
+                  <option value="USD">Dólares</option>
+                </select>
+              </label>
+              <label className="form-label">Precio máximo
+                <input type="number" min="0" step="1000" value={maxPriceFilter} onChange={(event) => setMaxPriceFilter(event.target.value)} placeholder="Sin límite" className="form-input" />
+              </label>
+              <button type="submit" className="flex h-[48px] items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#563a69]">
+                <Icon name="search" size={17} /> Buscar
+              </button>
+            </div>
+            {maxPriceFilter && currencyFilter === "all" && <p className="mt-2 text-[10px] font-medium text-[#846542]">Elegí una moneda para aplicar el precio máximo.</p>}
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-[10px] font-bold uppercase tracking-[.8px] text-[#93899a]">Zonas buscadas</span>
+              {["Centro", "Tres Cerritos", "Grand Bourg", "Zona norte"].map((area) => (
+                <button key={area} type="button" onClick={() => setQuery(area)} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-colors ${query === area ? "border-[#cbb5d8] bg-[#f5f0f7] text-[#684a7c]" : "border-[#eee9f2] text-[#756d79] hover:border-[#cbb5d8]"}`}>
+                  {area}
+                </button>
+              ))}
+            </div>
+          </form>
+        </section>
+
         <section id="propiedades" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-20 pt-14 lg:px-8 lg:pt-[72px]">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#927ba1]">Encontrá tu próximo hogar</p>
-              <h2 className="text-[31px] font-bold tracking-[-1.2px] sm:text-[36px]">Propiedades en Salta</h2>
+              <h2 className="text-[31px] font-bold tracking-[-1.2px] sm:text-[36px]">Propiedades para vos</h2>
               <p className="mt-2 text-[14px] leading-6 text-[#756d79]">Explorá avisos, conocé sus espacios y contactá a quien los publica.</p>
             </div>
-            <div className="flex flex-wrap gap-2" aria-label="Filtrar propiedades">
-              {[
-                { id: "all", label: "Todas" },
-                { id: "sale", label: "En venta" },
-                { id: "rent", label: "En alquiler" },
-              ].map((filter) => (
-                <button key={filter.id} type="button" onClick={() => setActiveFilter(filter.id as typeof activeFilter)} aria-pressed={activeFilter === filter.id} className={`rounded-full border px-4 py-2.5 text-[12px] font-bold transition-colors ${activeFilter === filter.id ? "border-[#684a7c] bg-[#684a7c] text-white" : "border-[#e8e1e9] bg-white text-[#716a75] hover:border-[#cbb5d8]"}`}>
-                  {filter.label}
-                </button>
-              ))}
-            </div>
+            <span className="rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
           </div>
-
-          <label className="mt-7 flex h-[54px] max-w-[470px] items-center gap-3 rounded-xl border border-[#ece6ef] bg-white px-4 text-[#72568a] shadow-sm focus-within:ring-2 focus-within:ring-[#cbb5d8]">
-            <Icon name="search" size={18} />
-            <span className="sr-only">Buscar por barrio o tipo de propiedad</span>
-            <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Buscar por barrio o tipo de propiedad" className="w-full border-0 bg-transparent text-[13px] text-[#292330] outline-none placeholder:text-[#a79dac]" />
-          </label>
 
           {error && <p role="alert" className="mt-5 rounded-xl border border-[#f0caca] bg-[#fff4f3] px-4 py-3 text-[13px] text-[#9a3838]">{error}</p>}
           {notice && <p role="status" className="mt-5 rounded-xl border border-[#dce9de] bg-[#f1f8f2] px-4 py-3 text-[13px] text-[#42664a]">{notice}</p>}
