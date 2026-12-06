@@ -5,7 +5,7 @@ create type public.property_operation as enum ('sale', 'rent');
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
-  full_name text not null,
+  full_name text not null check (char_length(full_name) between 2 and 100),
   role public.member_role not null,
   created_at timestamptz not null default now()
 );
@@ -19,17 +19,17 @@ create table public.profile_contacts (
 create table public.listings (
   id uuid primary key default gen_random_uuid(),
   owner_id uuid not null references public.profiles (id) on delete cascade,
-  title text not null,
-  description text not null,
+  title text not null check (char_length(title) between 5 and 100),
+  description text not null check (char_length(description) between 10 and 2000),
   operation public.property_operation not null,
-  property_type text not null,
+  property_type text not null check (property_type in ('Casa', 'Departamento', 'PH', 'Terreno')),
   price numeric(14, 2) not null check (price > 0),
   currency text not null check (currency in ('ARS', 'USD')),
   bedrooms integer not null default 0 check (bedrooms >= 0),
   bathrooms integer not null default 1 check (bathrooms >= 0),
   area numeric(10, 2) not null check (area > 0),
-  address text not null,
-  neighborhood text not null,
+  address text not null check (char_length(address) between 3 and 200),
+  neighborhood text not null check (char_length(neighborhood) between 2 and 100),
   latitude double precision not null check (latitude between -90 and 90),
   longitude double precision not null check (longitude between -180 and 180),
   image_url text not null check (image_url ~ '^https://'),
@@ -56,7 +56,8 @@ create table public.reviews (
   comment text not null check (char_length(comment) between 5 and 1000),
   created_at timestamptz not null default now(),
   constraint review_not_self check (reviewer_id <> target_id),
-  constraint one_review_per_member_and_inquiry unique (inquiry_id, reviewer_id)
+  constraint one_review_per_member_and_inquiry unique (inquiry_id, reviewer_id),
+  constraint one_review_per_member_pair unique (reviewer_id, target_id)
 );
 
 create index listings_published_created_idx on public.listings (published, created_at desc);
@@ -96,6 +97,23 @@ alter table public.profile_contacts enable row level security;
 alter table public.listings enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.reviews enable row level security;
+
+-- Devuelve el rol del usuario autenticado sin pasar por las politicas RLS de
+-- profiles. Las politicas de insercion de listings e inquiries consultaban
+-- profiles directamente, y la politica de lectura de profiles consulta
+-- listings e inquiries: eso genera "infinite recursion detected in policy".
+create function public.current_member_role()
+returns public.member_role
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select role from public.profiles where id = (select auth.uid())
+$$;
+
+revoke execute on function public.current_member_role() from public, anon;
+grant execute on function public.current_member_role() to authenticated;
 
 create policy "Profiles are publicly readable"
   on public.profiles for select
@@ -139,7 +157,16 @@ create policy "Members update their own profile"
   with check (id = (select auth.uid()));
 
 revoke update on public.profiles from authenticated;
-grant update (full_name, public_email, phone) on public.profiles to authenticated;
+grant update (full_name) on public.profiles to authenticated;
+
+create policy "Members update their own contact"
+  on public.profile_contacts for update
+  to authenticated
+  using (profile_id = (select auth.uid()))
+  with check (profile_id = (select auth.uid()));
+
+revoke update on public.profile_contacts from authenticated;
+grant update (public_email, phone) on public.profile_contacts to authenticated;
 
 create policy "Published listings are public"
   on public.listings for select
@@ -151,10 +178,7 @@ create policy "Owners create their own listings"
   to authenticated
   with check (
     owner_id = (select auth.uid())
-    and exists (
-      select 1 from public.profiles p
-      where p.id = (select auth.uid()) and p.role = 'owner'
-    )
+    and public.current_member_role() = 'owner'
   );
 
 create policy "Owners update their own listings"
@@ -173,10 +197,7 @@ create policy "Clients create inquiries"
   to authenticated
   with check (
     tenant_id = (select auth.uid())
-    and exists (
-      select 1 from public.profiles p
-      where p.id = (select auth.uid()) and p.role = 'client'
-    )
+    and public.current_member_role() = 'client'
     and exists (
       select 1 from public.listings l
       where l.id = listing_id and l.published
