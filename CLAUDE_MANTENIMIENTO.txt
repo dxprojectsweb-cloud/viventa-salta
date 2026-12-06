@@ -1,10 +1,10 @@
 VIVENTA - GUIA PARA CLAUDE AI
 
 OBJETIVO DEL PROYECTO
-Mantener Viventa como una plataforma inmobiliaria enfocada exclusivamente en alquileres en Salta, Argentina. La experiencia principal incluye busqueda de alquileres, ficha de propiedad, precio mensual, plano, ubicacion, contacto con el anunciante, cuentas de propietario e inquilino, consultas y valoraciones reciprocas.
+Mantener Viventa como una plataforma inmobiliaria para propiedades en venta y alquiler en Salta, Argentina. La experiencia incluye busqueda por operacion, ficha de propiedad, precio (mensual en alquiler), plano, ubicacion, contacto con el anunciante, cuentas de propietario/vendedor y cliente, consultas y valoraciones reciprocas.
 
 ALCANCE FUNCIONAL
-- Mantener solo publicaciones de alquiler; no volver a agregar compra o venta sin pedir confirmacion.
+- Mantener disponibles las operaciones de compra/venta y alquiler.
 - Cada ficha puede mostrar fotos, precio mensual en ARS o USD, dormitorios, banos, superficie, descripcion, plano 2D, enlace opcional a recorrido 3D, mapa y contacto.
 - El modo de muestra usa informacion ilustrativa. No presentar avisos ni puntuaciones de muestra como datos reales.
 - Los datos reales, registro, inicio de sesion, publicaciones, consultas y resenas requieren configurar Supabase.
@@ -15,6 +15,7 @@ TECNOLOGIA Y ARCHIVOS
 - `app/property-app.tsx`: experiencia principal, publicaciones, busqueda, fichas, autenticacion y consultas.
 - `app/layout.tsx`: metadatos de la pagina.
 - `supabase/schema.sql`: tablas, validaciones y politicas RLS.
+- `supabase/migrations/`: migraciones incrementales para bases ya creadas.
 - `lib/supabase.ts` y `lib/database.types.ts`: conexion y tipos de Supabase.
 - `.github/workflows/deploy-cloudflare-pages.yml`: lint, build y despliegue de Cloudflare Pages.
 - `README.md`: instalacion local y configuracion.
@@ -25,8 +26,8 @@ REGLAS DE MANTENIMIENTO
 - No agregar secretos, claves privadas ni la clave Supabase `service_role` al codigo, al navegador, a este archivo ni a Git.
 - Usar variables de entorno para las credenciales. La URL y la clave publica `anon`/publishable se configuran como `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Preservar RLS en Supabase y validar permisos tanto en las politicas como en la interfaz.
-- No ejecutar de nuevo `supabase/schema.sql` sobre una base de datos que ya tiene tablas creadas: es el esquema inicial y no es una migracion idempotente. Preparar una migracion incremental separada para cambios en una base existente.
-- Si una base existente conserva avisos de venta, la interfaz los filtra y solo muestra alquileres. Para bloquear ventas tambien en esa base, revisar los datos y aplicar una migracion incremental; no borrar ni modificar avisos existentes automaticamente.
+- No ejecutar de nuevo `supabase/schema.sql` sobre una base de datos que ya tiene tablas creadas: es el esquema inicial y no es una migracion idempotente. Para reactivar la venta en bases existentes, aplicar `supabase/migrations/20261205224500_restore_sale_listings.sql` desde Supabase SQL Editor.
+- Conservar los avisos existentes de ambas operaciones y evitar migraciones destructivas de datos.
 - No desplegar ni cambiar configuracion de produccion sin confirmar que existen los secrets necesarios y que la ejecucion de GitHub Actions incluye el paso de deploy, no solo el build.
 
 VERIFICACION LOCAL EN WINDOWS

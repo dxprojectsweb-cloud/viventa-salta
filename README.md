@@ -1,6 +1,6 @@
 # Viventa
 
-Plataforma inmobiliaria responsive enfocada en alquileres en Salta. Incluye fichas con planos 2D, enlaces opcionales a recorridos 3D, ubicación, contacto con el anunciante, cuentas por perfil y reseñas recíprocas entre inquilinos y propietarios.
+Plataforma inmobiliaria responsive para explorar y publicar propiedades en Salta, en venta o alquiler. Incluye fichas con planos 2D, enlaces opcionales a recorridos 3D, ubicación, contacto con el anunciante, cuentas por perfil y reseñas recíprocas entre clientes y propietarios.
 
 ## Desarrollo local
 
@@ -19,7 +19,7 @@ Abrí http://localhost:3000.
 ## Configuración de Supabase
 
 1. Creá un proyecto en [Supabase](https://supabase.com/).
-2. En **SQL Editor**, ejecutá el contenido de `supabase/schema.sql`. Crea perfiles, propiedades, consultas y reseñas con políticas RLS.
+2. En un proyecto nuevo, ejecutá `supabase/schema.sql` desde **SQL Editor**. Crea perfiles, propiedades, consultas y reseñas con políticas RLS. Si la base ya está creada, no repitas ese esquema: ejecutá la migración `supabase/migrations/20261205224500_restore_sale_listings.sql` para habilitar nuevamente avisos de venta.
 3. En **Project Settings → API**, copiá la URL del proyecto y la clave pública `anon`/publishable en `.env.local`:
 
    ```dotenv
@@ -28,7 +28,7 @@ Abrí http://localhost:3000.
    ```
 
 4. Configurá el proveedor de correo y las URLs de redirección de autenticación en Supabase para el dominio local y el de producción.
-5. El registro ofrece dos perfiles: **propietario**, que puede publicar alquileres, y **cliente (inquilino)**, que puede consultar. Después de una consulta, ambas partes pueden dejar una reseña de 1 a 5 estrellas. Los datos de contacto son opcionales; solo se muestran públicamente cuando el propietario tiene un aviso publicado. El teléfono de un cliente no se expone a los anunciantes.
+5. El registro ofrece dos perfiles: **propietario o vendedor**, que puede publicar, y **cliente (comprador o inquilino)**, que puede consultar. Después de una consulta, ambas partes pueden dejar una reseña de 1 a 5 estrellas. Los datos de contacto son opcionales; solo se muestran públicamente cuando el propietario tiene un aviso publicado. El teléfono de un cliente no se expone a los anunciantes.
 
 La aplicación nunca usa la clave `service_role` en el navegador. Las imágenes y los planos se ingresan como URLs HTTPS; los recorridos 3D se enlazan a un visor externo.
 

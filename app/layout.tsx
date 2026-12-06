@@ -14,11 +14,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   applicationName: "Viventa",
-  title: "Viventa | Alquileres en Salta",
-  description: "Encontrá alquileres en Salta. Consultá planos, ubicación, contacto y valoraciones de la comunidad.",
+  title: "Viventa | Encontrá tu lugar en Salta",
+  description: "Explorá propiedades en venta y alquiler en Salta. Consultá planos, ubicación, contacto y valoraciones de la comunidad.",
   openGraph: {
-    title: "Viventa | Alquileres en Salta",
-    description: "Alquileres con planos, ubicación y contacto directo.",
+    title: "Viventa | Encontrá tu lugar en Salta",
+    description: "Propiedades en venta y alquiler con planos, ubicación y contacto directo.",
     locale: "es_AR",
     type: "website",
   },
