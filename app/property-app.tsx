@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -178,8 +178,8 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
             <p className="text-[11px] font-semibold text-[#887b8d]">{property.property_type} <span className="px-1">·</span> {property.neighborhood}</p>
             <h3 className="mt-1.5 text-[18px] font-bold leading-snug tracking-[-.4px] text-[#292330]">{property.title}</h3>
           </div>
-          <span className="mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#75627d]" aria-label={`Puntuación ${property.rating.toFixed(1)} de 5`}>
-            <Icon name="star" size={14} /> {property.rating.toFixed(1)}
+          <span className="mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#75627d]" aria-label={property.reviewCount ? `Puntuación ${property.rating.toFixed(1)} de 5` : "Anunciante nuevo, sin reseñas"}>
+            <Icon name="star" size={14} /> {property.reviewCount ? property.rating.toFixed(1) : "Nuevo"}
           </span>
         </div>
         <p className="mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
@@ -197,12 +197,77 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
   );
 }
 
+let scrollLocks = 0;
+let overflowBeforeLock = "";
+
+const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 function Modal({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  const panelRef = useRef<HTMLElement>(null);
+  const pressStartedOnBackdrop = useRef(false);
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (scrollLocks === 0) {
+      overflowBeforeLock = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+    }
+    scrollLocks += 1;
+    panelRef.current?.focus();
+
+    return () => {
+      scrollLocks -= 1;
+      if (scrollLocks === 0) document.body.style.overflow = overflowBeforeLock;
+      previouslyFocused?.focus();
+    };
+  }, []);
+
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLElement>) {
+    if (event.key === "Escape") {
+      event.stopPropagation();
+      onClose();
+      return;
+    }
+    if (event.key !== "Tab" || !panelRef.current) return;
+
+    const focusable = Array.from(panelRef.current.querySelectorAll<HTMLElement>(focusableSelector));
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === panelRef.current)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   return (
-    <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4" onMouseDown={(event) => {
-      if (event.target === event.currentTarget) onClose();
-    }}>
-      <section role="dialog" aria-modal="true" aria-label={title} className={`modal-panel relative my-auto w-full ${wide ? "max-w-4xl" : "max-w-lg"} rounded-[24px] bg-white p-5 shadow-2xl sm:p-7`}>
+    <div
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4"
+      onMouseDown={(event) => {
+        pressStartedOnBackdrop.current = event.target === event.currentTarget;
+      }}
+      onClick={(event) => {
+        // Close only when the pointer starts and ends on the backdrop.
+        if (pressStartedOnBackdrop.current && event.target === event.currentTarget) onClose();
+        pressStartedOnBackdrop.current = false;
+      }}
+    >
+      <section
+        ref={panelRef}
+        tabIndex={-1}
+        onKeyDown={handleKeyDown}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`modal-panel relative my-auto w-full ${wide ? "max-w-4xl" : "max-w-lg"} rounded-[24px] bg-white p-5 shadow-2xl outline-none sm:p-7`}
+      >
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 className="text-[22px] font-bold tracking-[-.7px] text-[#292330]">{title}</h2>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f5f1f6] text-[#5b4b62] hover:bg-[#ece4f0]"><Icon name="close" size={18} /></button>
@@ -232,6 +297,7 @@ export default function PropertyApp() {
   const [authMode, setAuthMode] = useState<"login" | "signup">("signup");
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(isSupabaseConfigured);
 
   const loadProperties = useCallback(async () => {
@@ -411,7 +477,7 @@ export default function PropertyApp() {
     const matchesType = propertyTypeFilter === "all" || property.property_type.toLocaleLowerCase("es-AR") === propertyTypeFilter;
     const matchesBedrooms = !bedroomFilter || property.bedrooms >= bedroomFilter;
     const matchesCurrency = currencyFilter === "all" || property.currency === currencyFilter;
-    const matchesMaxPrice = !maxPriceFilter || (currencyFilter !== "all" && property.price <= Number(maxPriceFilter));
+    const matchesMaxPrice = !maxPriceFilter || currencyFilter === "all" || property.price <= Number(maxPriceFilter);
     return matchesOperation && matchesQuery && matchesType && matchesBedrooms && matchesCurrency && matchesMaxPrice;
   }), [activeFilter, bedroomFilter, currencyFilter, maxPriceFilter, properties, propertyTypeFilter, query]);
 
@@ -422,7 +488,7 @@ export default function PropertyApp() {
 
   function showAuth(mode: "login" | "signup" = "signup") {
     setAuthMode(mode);
-    setError("");
+    setFormError("");
     setNotice("");
     setAuthOpen(true);
   }
@@ -430,20 +496,20 @@ export default function PropertyApp() {
   async function handleSignOut() {
     if (!supabase) return;
     const { error: signOutError } = await supabase.auth.signOut();
-    if (signOutError) setError(`No se pudo cerrar sesión: ${signOutError.message}`);
+    if (signOutError) setFormError(`No se pudo cerrar sesión: ${signOutError.message}`);
     else {
       setAccountOpen(false);
       setNotice("Sesión cerrada correctamente.");
-      setError("");
+      setFormError("");
     }
   }
 
   async function handleAuth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setFormError("");
     setNotice("");
     if (!supabase) {
-      setError("Las cuentas reales requieren configurar Supabase. Consultá la guía de instalación del proyecto.");
+      setFormError("Las cuentas reales requieren configurar Supabase. Consultá la guía de instalación del proyecto.");
       return;
     }
     const formData = new FormData(event.currentTarget);
@@ -452,7 +518,7 @@ export default function PropertyApp() {
 
     if (authMode === "login") {
       const { error: loginError } = await supabase.auth.signInWithPassword({ email, password });
-      if (loginError) setError(`No se pudo iniciar sesión: ${loginError.message}`);
+      if (loginError) setFormError(`No se pudo iniciar sesión: ${loginError.message}`);
       else {
         setAuthOpen(false);
         setNotice("¡Bienvenido/a de nuevo!");
@@ -463,7 +529,7 @@ export default function PropertyApp() {
     const fullName = String(formData.get("fullName") ?? "").trim();
     const role = String(formData.get("role") ?? "") as UserRole;
     if (role !== "owner" && role !== "client") {
-      setError("Elegí un perfil para continuar.");
+      setFormError("Elegí un perfil para continuar.");
       return;
     }
     const phone = String(formData.get("phone") ?? "").trim();
@@ -476,7 +542,7 @@ export default function PropertyApp() {
       },
     });
     if (signupError) {
-      setError(`No se pudo crear tu cuenta: ${signupError.message}`);
+      setFormError(`No se pudo crear tu cuenta: ${signupError.message}`);
       return;
     }
     if (!data.session) {
@@ -490,9 +556,9 @@ export default function PropertyApp() {
 
   async function handlePublish(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setFormError("");
     if (!supabase || !session || profile?.role !== "owner") {
-      setError("Iniciá sesión con una cuenta de propietario o vendedor para publicar.");
+      setFormError("Iniciá sesión con una cuenta de propietario o vendedor para publicar.");
       return;
     }
     const formData = new FormData(event.currentTarget);
@@ -502,7 +568,7 @@ export default function PropertyApp() {
       ? safeHttpsUrl(String(formData.get("modelUrl") ?? "").trim())
       : null;
     if (!imageUrl || (formData.get("planUrl") && !planUrl) || (formData.get("modelUrl") && !modelUrl)) {
-      setError("Las imágenes y enlaces de planos deben usar una URL segura HTTPS.");
+      setFormError("Las imágenes y enlaces de planos deben usar una URL segura HTTPS.");
       return;
     }
 
@@ -527,7 +593,7 @@ export default function PropertyApp() {
       published: true,
     });
     if (publishError) {
-      setError(`No se pudo publicar la propiedad: ${publishError.message}`);
+      setFormError(`No se pudo publicar la propiedad: ${publishError.message}`);
       return;
     }
     setListingOpen(false);
@@ -537,9 +603,9 @@ export default function PropertyApp() {
 
   async function handleInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setFormError("");
     if (!supabase || !session || profile?.role !== "client" || !inquiryProperty) {
-      setError("Iniciá sesión con una cuenta de cliente para enviar una consulta.");
+      setFormError("Iniciá sesión con una cuenta de cliente para enviar una consulta.");
       return;
     }
     const formData = new FormData(event.currentTarget);
@@ -550,7 +616,7 @@ export default function PropertyApp() {
       message,
     });
     if (inquiryError) {
-      setError(`No se pudo enviar tu consulta: ${inquiryError.message}`);
+      setFormError(`No se pudo enviar tu consulta: ${inquiryError.message}`);
       return;
     }
     setInquiryProperty(null);
@@ -561,7 +627,7 @@ export default function PropertyApp() {
 
   async function handleReview(event: FormEvent<HTMLFormElement>, item: InquiryItem) {
     event.preventDefault();
-    setError("");
+    setFormError("");
     if (!supabase || !session) return;
     const formData = new FormData(event.currentTarget);
     const { error: reviewError } = await supabase.from("reviews").insert({
@@ -572,7 +638,7 @@ export default function PropertyApp() {
       comment: String(formData.get("comment") ?? "").trim(),
     });
     if (reviewError) {
-      setError(`No se pudo guardar tu puntuación: ${reviewError.message}`);
+      setFormError(`No se pudo guardar tu puntuación: ${reviewError.message}`);
       return;
     }
     setNotice("Gracias, tu puntuación se guardó correctamente.");
@@ -598,7 +664,7 @@ export default function PropertyApp() {
               {isSupabaseConfigured ? "● Conectado" : "● Modo muestra"}
             </span>
             {profile ? (
-              <button type="button" onClick={() => setAccountOpen(true)} className="inline-flex items-center gap-2 rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">
+              <button type="button" onClick={() => { setFormError(""); setAccountOpen(true); }} className="inline-flex items-center gap-2 rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">
                 <Icon name="user" size={15} /> Mi cuenta
               </button>
             ) : (
@@ -711,7 +777,7 @@ export default function PropertyApp() {
                 <Icon name="search" size={17} /> Buscar
               </button>
             </div>
-            {maxPriceFilter && currencyFilter === "all" && <p className="mt-2 text-[10px] font-medium text-[#846542]">Elegí una moneda para aplicar el precio máximo.</p>}
+            {maxPriceFilter && currencyFilter === "all" && <p role="status" className="mt-2 text-[10px] font-medium text-[#846542]">Elegí una moneda para aplicar el precio máximo.</p>}
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-[10px] font-bold uppercase tracking-[.8px] text-[#93899a]">Zonas buscadas</span>
               {["Centro", "Tres Cerritos", "Grand Bourg", "Zona norte"].map((area) => (
@@ -785,7 +851,7 @@ export default function PropertyApp() {
             </div>
             <button type="button" onClick={() => {
               if (!profile) showAuth("signup");
-              else if (profile.role === "owner") setListingOpen(true);
+              else if (profile.role === "owner") { setFormError(""); setListingOpen(true); }
               else setError("La publicación está disponible para cuentas de propietario o vendedor.");
             }} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#f1ecf7]">
               Publicar propiedad <Icon name="arrow" size={16} />
@@ -830,7 +896,7 @@ export default function PropertyApp() {
               )}
               <label className="form-label">Correo electrónico<input required name="email" type="email" autoComplete="email" className="form-input" placeholder="vos@correo.com" /></label>
               <label className="form-label">Contraseña<input required name="password" type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} minLength={8} className="form-input" placeholder="Mínimo 8 caracteres" /></label>
-              {error && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{error}</p>}
+              {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
               <button type="submit" className="w-full rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">{authMode === "signup" ? "Crear cuenta" : "Ingresar"}</button>
             </form>
           )}
@@ -902,7 +968,7 @@ export default function PropertyApp() {
                   <a href={`mailto:${selectedProperty.owner.public_email}?subject=${encodeURIComponent(`Consulta: ${selectedProperty.title}`)}`} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e7deeb] px-4 py-3 text-[13px] font-bold text-[#684a7c] no-underline hover:bg-[#f8f5f9]">Escribir al anunciante</a>
                 )}
                 {!selectedProperty.demo && profile?.role === "client" && (
-                  <button type="button" onClick={() => { setError(""); setInquiryProperty(selectedProperty); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Enviar una consulta</button>
+                  <button type="button" onClick={() => { setFormError(""); setInquiryProperty(selectedProperty); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Enviar una consulta</button>
                 )}
                 {!profile && <button type="button" onClick={() => showAuth("signup")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Creá una cuenta para consultar</button>}
                 {selectedProperty.demo && <p className="rounded-lg bg-[#faf5ed] px-3 py-2 text-center text-[10px] text-[#846542]">Contacto y reseñas ilustrativos de una publicación de muestra.</p>}
@@ -920,7 +986,7 @@ export default function PropertyApp() {
             <form onSubmit={handleInquiry} className="space-y-3">
               <p className="text-[13px] leading-5 text-[#756d79]">Tu mensaje se compartirá con <strong>{inquiryProperty.owner.full_name}</strong> sobre “{inquiryProperty.title}”.</p>
               <label className="form-label">Mensaje<textarea required name="message" minLength={5} maxLength={2000} rows={4} className="form-input resize-y" placeholder="Hola, me interesa conocer más sobre esta propiedad…" /></label>
-              {error && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{error}</p>}
+              {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
               <button type="submit" className="w-full rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Enviar consulta</button>
             </form>
           )}
@@ -946,7 +1012,7 @@ export default function PropertyApp() {
             <label className="form-label sm:col-span-2">URL HTTPS de la foto principal<input required name="imageUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             <label className="form-label sm:col-span-2">URL HTTPS del plano 2D (opcional)<input name="planUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             <label className="form-label sm:col-span-2">URL HTTPS del recorrido 3D (opcional)<input name="modelUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
-            {error && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{error}</p>}
+            {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{formError}</p>}
             <button type="submit" className="rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69] sm:col-span-2">Publicar propiedad</button>
           </form>
         </Modal>
@@ -956,7 +1022,7 @@ export default function PropertyApp() {
         <Modal title="Mi cuenta" onClose={() => setAccountOpen(false)} wide>
           <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#f8f5f9] p-4 sm:flex-row sm:items-center">
             <div><p className="text-[16px] font-bold">{profile.full_name}</p><p className="mt-1 text-[12px] text-[#756d79]">{profile.role === "owner" ? "Propietario o vendedor" : "Cliente (comprador o inquilino)"}</p></div>
-            {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setListingOpen(true); }} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
+            {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setFormError(""); setListingOpen(true); }} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
           </div>
           <h3 className="mt-6 text-[16px] font-bold">Consultas y puntuaciones</h3>
           <p className="mt-1 text-[12px] leading-5 text-[#756d79]">Las dos partes pueden dejar una reseña después de iniciar una conversación sobre una propiedad.</p>
@@ -982,7 +1048,7 @@ export default function PropertyApp() {
               ))}
             </div>
           ) : <p className="mt-4 rounded-xl border border-dashed border-[#d9cddd] p-5 text-center text-[12px] text-[#756d79]">Todavía no hay consultas vinculadas a tu cuenta.</p>}
-          {error && <p role="alert" className="mt-4 rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{error}</p>}
+          {formError && <p role="alert" className="mt-4 rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
           <button type="button" onClick={() => void handleSignOut()} className="mt-5 rounded-lg border border-[#e8e1e9] px-4 py-2.5 text-[12px] font-bold text-[#684a7c] hover:bg-[#f8f5f9]">Cerrar sesión</button>
         </Modal>
       )}
