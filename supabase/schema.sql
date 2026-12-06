@@ -21,7 +21,7 @@ create table public.listings (
   owner_id uuid not null references public.profiles (id) on delete cascade,
   title text not null check (char_length(title) between 5 and 100),
   description text not null check (char_length(description) between 10 and 2000),
-  operation public.property_operation not null,
+  operation public.property_operation not null check (operation = 'rent'),
   property_type text not null check (property_type in ('Casa', 'Departamento', 'PH', 'Terreno')),
   price numeric(14, 2) not null check (price > 0),
   currency text not null check (currency in ('ARS', 'USD')),
@@ -178,6 +178,7 @@ create policy "Owners create their own listings"
   to authenticated
   with check (
     owner_id = (select auth.uid())
+    and operation = 'rent'
     and public.current_member_role() = 'owner'
   );
 
@@ -185,7 +186,7 @@ create policy "Owners update their own listings"
   on public.listings for update
   to authenticated
   using (owner_id = (select auth.uid()))
-  with check (owner_id = (select auth.uid()));
+  with check (owner_id = (select auth.uid()) and operation = 'rent');
 
 create policy "Owners delete their own listings"
   on public.listings for delete

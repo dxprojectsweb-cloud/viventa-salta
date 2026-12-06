@@ -1,6 +1,6 @@
 # Viventa
 
-Plataforma inmobiliaria responsive para explorar y publicar propiedades en Salta. Incluye fichas con planos 2D, enlaces opcionales a recorridos 3D, ubicación, contacto con el anunciante, cuentas por perfil y reseñas recíprocas entre clientes y propietarios.
+Plataforma inmobiliaria responsive enfocada en alquileres en Salta. Incluye fichas con planos 2D, enlaces opcionales a recorridos 3D, ubicación, contacto con el anunciante, cuentas por perfil y reseñas recíprocas entre inquilinos y propietarios.
 
 ## Desarrollo local
 
@@ -28,7 +28,7 @@ Abrí http://localhost:3000.
    ```
 
 4. Configurá el proveedor de correo y las URLs de redirección de autenticación en Supabase para el dominio local y el de producción.
-5. El registro ofrece dos perfiles: **propietario o vendedor**, que puede publicar, y **cliente (comprador o inquilino)**, que puede consultar. Después de una consulta, ambas partes pueden dejar una reseña de 1 a 5 estrellas. Los datos de contacto son opcionales; solo se muestran públicamente cuando el propietario tiene un aviso publicado. El teléfono de un cliente no se expone a los anunciantes.
+5. El registro ofrece dos perfiles: **propietario**, que puede publicar alquileres, y **cliente (inquilino)**, que puede consultar. Después de una consulta, ambas partes pueden dejar una reseña de 1 a 5 estrellas. Los datos de contacto son opcionales; solo se muestran públicamente cuando el propietario tiene un aviso publicado. El teléfono de un cliente no se expone a los anunciantes.
 
 La aplicación nunca usa la clave `service_role` en el navegador. Las imágenes y los planos se ingresan como URLs HTTPS; los recorridos 3D se enlazan a un visor externo.
 

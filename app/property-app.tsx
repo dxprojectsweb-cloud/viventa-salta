@@ -35,32 +35,6 @@ const demoOwner: Property["owner"] = {
 
 const demoProperties: Property[] = [
   {
-    id: "demo-1",
-    owner_id: demoOwner.id,
-    title: "Luz, verde y amplitud en Tres Cerritos",
-    description: "Casa contemporánea con ambientes integrados, jardín y una distribución pensada para disfrutar cada espacio.",
-    operation: "sale",
-    property_type: "Casa",
-    price: 245000,
-    currency: "USD",
-    bedrooms: 3,
-    bathrooms: 2,
-    area: 186,
-    address: "Los Jazmines 840",
-    neighborhood: "Tres Cerritos",
-    latitude: -24.7713,
-    longitude: -65.4054,
-    image_url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-    floor_plan_url: "/floor-plan-demo.svg",
-    model_3d_url: null,
-    published: true,
-    created_at: "2026-01-20T12:00:00Z",
-    owner: demoOwner,
-    rating: 4.9,
-    reviewCount: 18,
-    demo: true,
-  },
-  {
     id: "demo-2",
     owner_id: demoOwner.id,
     title: "Tu próximo hogar cerca del centro",
@@ -84,32 +58,6 @@ const demoProperties: Property[] = [
     owner: demoOwner,
     rating: 4.8,
     reviewCount: 12,
-    demo: true,
-  },
-  {
-    id: "demo-3",
-    owner_id: demoOwner.id,
-    title: "Refugio urbano con terraza propia",
-    description: "Diseño actual, mucha luz natural y una terraza ideal para disfrutar el aire libre durante todo el año.",
-    operation: "sale",
-    property_type: "Departamento",
-    price: 168000,
-    currency: "USD",
-    bedrooms: 2,
-    bathrooms: 2,
-    area: 103,
-    address: "Pueyrredón 450",
-    neighborhood: "Monumental",
-    latitude: -24.7784,
-    longitude: -65.4177,
-    image_url: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85",
-    floor_plan_url: "/floor-plan-demo.svg",
-    model_3d_url: null,
-    published: true,
-    created_at: "2026-01-15T12:00:00Z",
-    owner: demoOwner,
-    rating: 4.7,
-    reviewCount: 9,
     demo: true,
   },
 ];
@@ -168,7 +116,7 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
           style={{ backgroundImage: image ? `url("${image}")` : "linear-gradient(135deg,#e9e1eb,#f6f2f7)" }}
         />
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
-          {property.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}
+          EN ALQUILER
         </span>
         {property.demo && <span className="absolute right-4 top-4 rounded-full bg-[#30243a]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
       </button>
@@ -182,7 +130,7 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
             <Icon name="star" size={14} /> {property.reviewCount ? property.rating.toFixed(1) : "Nuevo"}
           </span>
         </div>
-        <p className="mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+        <p className="mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}<span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span></p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
           <span className="inline-flex items-center gap-1.5"><Icon name="bed" size={15} /> {property.bedrooms} dorm.</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="bath" size={15} /> {property.bathrooms} baños</span>
@@ -283,7 +231,6 @@ export default function PropertyApp() {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [inquiries, setInquiries] = useState<InquiryItem[]>([]);
-  const [activeFilter, setActiveFilter] = useState<"all" | "rent" | "sale">("all");
   const [query, setQuery] = useState("");
   const [propertyTypeFilter, setPropertyTypeFilter] = useState("all");
   const [bedroomFilter, setBedroomFilter] = useState(0);
@@ -309,6 +256,7 @@ export default function PropertyApp() {
       .from("listings")
       .select("*")
       .eq("published", true)
+      .eq("operation", "rent")
       .order("created_at", { ascending: false });
 
     if (listingsError) {
@@ -471,7 +419,7 @@ export default function PropertyApp() {
   }, [loadInquiries, profile]);
 
   const visibleProperties = useMemo(() => properties.filter((property) => {
-    const matchesOperation = activeFilter === "all" || property.operation === activeFilter;
+    const matchesOperation = property.operation === "rent";
     const search = query.trim().toLocaleLowerCase("es-AR");
     const matchesQuery = !search || `${property.title} ${property.neighborhood} ${property.property_type} ${property.address}`.toLocaleLowerCase("es-AR").includes(search);
     const matchesType = propertyTypeFilter === "all" || property.property_type.toLocaleLowerCase("es-AR") === propertyTypeFilter;
@@ -479,7 +427,7 @@ export default function PropertyApp() {
     const matchesCurrency = currencyFilter === "all" || property.currency === currencyFilter;
     const matchesMaxPrice = !maxPriceFilter || currencyFilter === "all" || property.price <= Number(maxPriceFilter);
     return matchesOperation && matchesQuery && matchesType && matchesBedrooms && matchesCurrency && matchesMaxPrice;
-  }), [activeFilter, bedroomFilter, currencyFilter, maxPriceFilter, properties, propertyTypeFilter, query]);
+  }), [bedroomFilter, currencyFilter, maxPriceFilter, properties, propertyTypeFilter, query]);
 
   function handlePropertySearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -558,7 +506,7 @@ export default function PropertyApp() {
     event.preventDefault();
     setFormError("");
     if (!supabase || !session || profile?.role !== "owner") {
-      setFormError("Iniciá sesión con una cuenta de propietario o vendedor para publicar.");
+      setFormError("Iniciá sesión con una cuenta de propietario para publicar un alquiler.");
       return;
     }
     const formData = new FormData(event.currentTarget);
@@ -576,7 +524,7 @@ export default function PropertyApp() {
       owner_id: session.user.id,
       title: String(formData.get("title") ?? "").trim(),
       description: String(formData.get("description") ?? "").trim(),
-      operation: String(formData.get("operation") ?? "rent") as Listing["operation"],
+      operation: "rent",
       property_type: String(formData.get("propertyType") ?? "Casa"),
       price: Number(formData.get("price")),
       currency: String(formData.get("currency") ?? "ARS") as Listing["currency"],
@@ -718,22 +666,8 @@ export default function PropertyApp() {
         <section aria-label="Buscador de propiedades" className="relative z-10 mx-auto -mt-8 max-w-[1240px] px-5 lg:px-8">
           <form onSubmit={handlePropertySearch} className="rounded-[22px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ecef] pb-4">
-              <div className="flex flex-wrap gap-1 rounded-xl bg-[#f7f5f8] p-1" aria-label="Operación">
-                {[
-                  { id: "all", label: "Todas" },
-                  { id: "sale", label: "Comprar" },
-                  { id: "rent", label: "Alquilar" },
-                ].map((operation) => (
-                  <button
-                    key={operation.id}
-                    type="button"
-                    onClick={() => setActiveFilter(operation.id as typeof activeFilter)}
-                    aria-pressed={activeFilter === operation.id}
-                    className={`rounded-lg px-4 py-2 text-[12px] font-bold transition-colors ${activeFilter === operation.id ? "bg-[#684a7c] text-white shadow-sm" : "text-[#716a75] hover:text-[#684a7c]"}`}
-                  >
-                    {operation.label}
-                  </button>
-                ))}
+              <div className="rounded-lg bg-[#f1ecf7] px-4 py-2 text-[12px] font-bold text-[#684a7c]" aria-label="Operación">
+                Propiedades en alquiler
               </div>
               <span className="text-[11px] font-semibold text-[#93899a]">Explorá opciones en Salta Capital</span>
             </div>
@@ -846,15 +780,15 @@ export default function PropertyApp() {
           <div className="flex flex-col gap-6 rounded-[24px] bg-[#30243a] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-[650px]">
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#d2bde0]">¿Tenés una propiedad?</p>
-              <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[32px]">Publicala y conectá con tu próximo cliente.</h2>
-              <p className="mt-3 text-[13px] leading-6 text-white/70">Creá una cuenta de propietario o vendedor para compartir fotos, planos, ubicación y tus datos de contacto.</p>
+              <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[32px]">Publicala y conectá con tu próximo inquilino.</h2>
+              <p className="mt-3 text-[13px] leading-6 text-white/70">Creá una cuenta de propietario para compartir fotos, planos, ubicación y tus datos de contacto.</p>
             </div>
             <button type="button" onClick={() => {
               if (!profile) showAuth("signup");
               else if (profile.role === "owner") { setFormError(""); setListingOpen(true); }
-              else setError("La publicación está disponible para cuentas de propietario o vendedor.");
+              else setError("La publicación está disponible para cuentas de propietario.");
             }} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#f1ecf7]">
-              Publicar propiedad <Icon name="arrow" size={16} />
+              Publicar alquiler <Icon name="arrow" size={16} />
             </button>
           </div>
         </section>
@@ -886,8 +820,8 @@ export default function PropertyApp() {
                   <label className="form-label">Nombre y apellido<input required name="fullName" autoComplete="name" minLength={2} className="form-input" placeholder="Tu nombre" /></label>
                   <label className="form-label">Quiero usar Viventa como
                     <select required name="role" className="form-input">
-                      <option value="client">Cliente (comprador o inquilino)</option>
-                      <option value="owner">Propietario o vendedor (publica propiedades)</option>
+                      <option value="client">Cliente (inquilino)</option>
+                      <option value="owner">Propietario (publica alquileres)</option>
                     </select>
                   </label>
                   <label className="form-label">Teléfono para tus anuncios (opcional)<input name="phone" type="tel" autoComplete="tel" className="form-input" placeholder="+54 9 387 ..." /></label>
@@ -940,10 +874,10 @@ export default function PropertyApp() {
             </div>
             <div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#f1ecf7] px-3 py-1.5 text-[10px] font-bold text-[#684a7c]">{selectedProperty.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}</span>
+                <span className="rounded-full bg-[#f1ecf7] px-3 py-1.5 text-[10px] font-bold text-[#684a7c]">EN ALQUILER</span>
                 {selectedProperty.demo && <span className="rounded-full bg-[#f4eee5] px-3 py-1.5 text-[10px] font-bold text-[#846542]">AVISO DE MUESTRA</span>}
               </div>
-              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#684a7c]">{formatPrice(selectedProperty.price, selectedProperty.currency)}{selectedProperty.operation === "rent" && <span className="ml-1 text-[13px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#684a7c]">{formatPrice(selectedProperty.price, selectedProperty.currency)}<span className="ml-1 text-[13px] font-semibold text-[#887b8d]">/ mes</span></p>
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f8f6f8] p-3 text-center text-[11px] font-semibold text-[#6e6572]">
                 <span><Icon name="bed" size={16} /><br />{selectedProperty.bedrooms} dorm.</span>
                 <span><Icon name="bath" size={16} /><br />{selectedProperty.bathrooms} baños</span>
@@ -994,11 +928,10 @@ export default function PropertyApp() {
       )}
 
       {listingOpen && (
-        <Modal title="Publicá tu propiedad" onClose={() => setListingOpen(false)} wide>
+        <Modal title="Publicá tu alquiler" onClose={() => setListingOpen(false)} wide>
           <form onSubmit={handlePublish} className="grid gap-3 sm:grid-cols-2">
             <label className="form-label sm:col-span-2">Título<input required name="title" minLength={5} maxLength={100} className="form-input" placeholder="Ej. Casa luminosa en Tres Cerritos" /></label>
             <label className="form-label sm:col-span-2">Descripción<textarea required name="description" minLength={10} maxLength={2000} rows={3} className="form-input resize-y" placeholder="Contá qué hace especial a tu propiedad" /></label>
-            <label className="form-label">Operación<select name="operation" className="form-input"><option value="rent">Alquiler</option><option value="sale">Venta</option></select></label>
             <label className="form-label">Tipo<select name="propertyType" className="form-input"><option>Casa</option><option>Departamento</option><option>PH</option><option>Terreno</option></select></label>
             <label className="form-label">Precio<input required name="price" type="number" min="1" step="1" className="form-input" placeholder="520000" /></label>
             <label className="form-label">Moneda<select name="currency" className="form-input"><option>ARS</option><option>USD</option></select></label>
@@ -1013,7 +946,7 @@ export default function PropertyApp() {
             <label className="form-label sm:col-span-2">URL HTTPS del plano 2D (opcional)<input name="planUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             <label className="form-label sm:col-span-2">URL HTTPS del recorrido 3D (opcional)<input name="modelUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{formError}</p>}
-            <button type="submit" className="rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69] sm:col-span-2">Publicar propiedad</button>
+            <button type="submit" className="rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69] sm:col-span-2">Publicar alquiler</button>
           </form>
         </Modal>
       )}
@@ -1021,7 +954,7 @@ export default function PropertyApp() {
       {accountOpen && profile && (
         <Modal title="Mi cuenta" onClose={() => setAccountOpen(false)} wide>
           <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#f8f5f9] p-4 sm:flex-row sm:items-center">
-            <div><p className="text-[16px] font-bold">{profile.full_name}</p><p className="mt-1 text-[12px] text-[#756d79]">{profile.role === "owner" ? "Propietario o vendedor" : "Cliente (comprador o inquilino)"}</p></div>
+            <div><p className="text-[16px] font-bold">{profile.full_name}</p><p className="mt-1 text-[12px] text-[#756d79]">{profile.role === "owner" ? "Propietario" : "Cliente (inquilino)"}</p></div>
             {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setFormError(""); setListingOpen(true); }} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
           </div>
           <h3 className="mt-6 text-[16px] font-bold">Consultas y puntuaciones</h3>
