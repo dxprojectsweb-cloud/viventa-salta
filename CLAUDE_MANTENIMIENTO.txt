@@ -26,6 +26,7 @@ REGLAS DE MANTENIMIENTO
 - Usar variables de entorno para las credenciales. La URL y la clave publica `anon`/publishable se configuran como `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Preservar RLS en Supabase y validar permisos tanto en las politicas como en la interfaz.
 - No ejecutar de nuevo `supabase/schema.sql` sobre una base de datos que ya tiene tablas creadas: es el esquema inicial y no es una migracion idempotente. Preparar una migracion incremental separada para cambios en una base existente.
+- Si una base existente conserva avisos de venta, la interfaz los filtra y solo muestra alquileres. Para bloquear ventas tambien en esa base, revisar los datos y aplicar una migracion incremental; no borrar ni modificar avisos existentes automaticamente.
 - No desplegar ni cambiar configuracion de produccion sin confirmar que existen los secrets necesarios y que la ejecucion de GitHub Actions incluye el paso de deploy, no solo el build.
 
 VERIFICACION LOCAL EN WINDOWS
