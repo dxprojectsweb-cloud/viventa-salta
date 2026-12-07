@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { toggleFavorite, useFavoriteIds } from "./favorites";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 type ProfileContact = Database["public"]["Tables"]["profile_contacts"]["Row"];
@@ -24,7 +25,7 @@ type InquiryItem = {
   reviewed: boolean;
 };
 
-type IconName = "arrow" | "pin" | "bed" | "bath" | "area" | "search" | "home" | "star" | "close" | "plus" | "user";
+type IconName = "arrow" | "pin" | "bed" | "bath" | "area" | "search" | "home" | "star" | "close" | "plus" | "user" | "heart" | "chevronLeft" | "chevronRight" | "grid" | "building" | "land" | "layers";
 
 const demoOwner: Property["owner"] = {
   id: "demo-owner-1",
@@ -114,7 +115,7 @@ const demoProperties: Property[] = [
   },
 ];
 
-function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+function Icon({ name, size = 18, filled = false }: { name: IconName; size?: number; filled?: boolean }) {
   const paths: Record<IconName, ReactNode> = {
     arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>,
     pin: <><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
@@ -127,10 +128,17 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     close: <><path d="m18 6-12 12M6 6l12 12" /></>,
     plus: <><path d="M12 5v14M5 12h14" /></>,
     user: <><circle cx="12" cy="8" r="4" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
+    heart: <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />,
+    chevronLeft: <path d="m15 18-6-6 6-6" />,
+    chevronRight: <path d="m9 18 6-6-6-6" />,
+    grid: <><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></>,
+    building: <><rect x="5" y="3" width="14" height="18" rx="1.5" /><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3" /></>,
+    land: <><path d="m3 19 6-9 4 5 3-4 5 8Z" /><circle cx="17" cy="6" r="2" /></>,
+    layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5" /></>,
   };
 
   return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       {paths[name]}
     </svg>
   );
@@ -153,25 +161,99 @@ function safeHttpsUrl(value: string) {
   }
 }
 
-function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => void }) {
-  const image = property.demo && property.image_url.startsWith("/")
-    ? property.image_url
-    : safeHttpsUrl(property.image_url);
+const propertyCategories: { id: string; label: string; icon: IconName }[] = [
+  { id: "all", label: "Todo", icon: "grid" },
+  { id: "casa", label: "Casas", icon: "home" },
+  { id: "departamento", label: "Departamentos", icon: "building" },
+  { id: "ph", label: "PH", icon: "layers" },
+  { id: "terreno", label: "Terrenos", icon: "land" },
+];
+
+type CardSlide = { src: string; label: string; kind: "photo" | "plan" };
+
+function resolveAssetUrl(property: Property, value: string) {
+  return property.demo && value.startsWith("/") ? value : safeHttpsUrl(value);
+}
+
+// Diapositivas de la tarjeta: la foto principal y, si existe, el plano.
+// Cuando haya más fotos por aviso (galería), se agregan acá.
+function getCardSlides(property: Property): CardSlide[] {
+  const slides: CardSlide[] = [];
+  const photo = resolveAssetUrl(property, property.image_url);
+  if (photo) slides.push({ src: photo, label: `Fotografía de ${property.title}`, kind: "photo" });
+  const plan = property.floor_plan_url ? resolveAssetUrl(property, property.floor_plan_url) : null;
+  if (plan) slides.push({ src: plan, label: `Plano de ${property.title}`, kind: "plan" });
+  return slides;
+}
+
+const arrowButtonClass = "absolute top-1/2 z-10 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-[#3b3340] shadow-md transition-opacity hover:bg-white md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100";
+
+function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { property: Property; onOpen: () => void; favorite: boolean; onToggleFavorite: () => void }) {
+  const slides = getCardSlides(property);
+  const [slideIndex, setSlideIndex] = useState(0);
+  const currentIndex = Math.min(slideIndex, Math.max(slides.length - 1, 0));
+  const hasPlan = slides.some((slide) => slide.kind === "plan");
+  const has3d = Boolean(property.model_3d_url && safeHttpsUrl(property.model_3d_url));
 
   return (
     <article className="property-card group overflow-hidden rounded-[22px] border border-[#ece7e4] bg-white">
-      <button type="button" onClick={onOpen} className="relative block h-[230px] w-full overflow-hidden text-left" aria-label={`Ver detalles: ${property.title}`}>
-        <div
-          role="img"
-          aria-label={`Fotografía de ${property.title}`}
-          className="property-photo h-full w-full transition-transform duration-500 group-hover:scale-[1.04]"
-          style={{ backgroundImage: image ? `url("${image}")` : "linear-gradient(135deg,#e9e1eb,#f6f2f7)" }}
-        />
-        <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
-          {property.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}
-        </span>
-        {property.demo && <span className="absolute right-4 top-4 rounded-full bg-[#30243a]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
-      </button>
+      <div className="relative h-[230px] overflow-hidden">
+        <button type="button" onClick={onOpen} className="absolute inset-0 block h-full w-full overflow-hidden text-left" aria-label={`Ver detalles: ${property.title}`}>
+          {slides.length ? (
+            <div className="flex h-full w-full transition-transform duration-500 group-hover:scale-[1.04]" style={{ transform: `translateX(-${currentIndex * 100}%)` }}>
+              {slides.map((slide) => (
+                <div
+                  key={slide.kind}
+                  role="img"
+                  aria-label={slide.label}
+                  className={`h-full w-full shrink-0 ${slide.kind === "photo" ? "property-photo" : "bg-white bg-contain bg-center bg-no-repeat"}`}
+                  style={{ backgroundImage: `url("${slide.src}")` }}
+                />
+              ))}
+            </div>
+          ) : (
+            <div
+              role="img"
+              aria-label={`Fotografía de ${property.title}`}
+              className="property-photo h-full w-full"
+              style={{ backgroundImage: "linear-gradient(135deg,#e9e1eb,#f6f2f7)" }}
+            />
+          )}
+          <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
+            {property.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}
+          </span>
+          {property.demo && <span className="absolute bottom-4 left-4 rounded-full bg-[#30243a]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
+        </button>
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-pressed={favorite}
+          aria-label={favorite ? `Quitar de favoritos: ${property.title}` : `Guardar en favoritos: ${property.title}`}
+          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#684a7c] shadow-sm transition-transform hover:scale-105 hover:bg-white"
+        >
+          <Icon name="heart" size={18} filled={favorite} />
+        </button>
+        {currentIndex > 0 && (
+          <button type="button" aria-label="Ver imagen anterior" onClick={() => setSlideIndex(currentIndex - 1)} className={`${arrowButtonClass} left-3`}>
+            <Icon name="chevronLeft" size={16} />
+          </button>
+        )}
+        {currentIndex < slides.length - 1 && (
+          <button type="button" aria-label="Ver imagen siguiente" onClick={() => setSlideIndex(currentIndex + 1)} className={`${arrowButtonClass} right-3`}>
+            <Icon name="chevronRight" size={16} />
+          </button>
+        )}
+        {slides.length > 1 && (
+          <>
+            <div aria-hidden="true" className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">
+              {slides.map((slide, index) => (
+                <span key={slide.kind} className={`h-1.5 rounded-full bg-white transition-all ${index === currentIndex ? "w-4" : "w-1.5 opacity-70"}`} />
+              ))}
+            </div>
+            <span className="sr-only" aria-live="polite">Imagen {currentIndex + 1} de {slides.length}</span>
+          </>
+        )}
+      </div>
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -182,6 +264,12 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
             <Icon name="star" size={14} /> {property.reviewCount ? property.rating.toFixed(1) : "Nuevo"}
           </span>
         </div>
+        {(hasPlan || has3d) && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {hasPlan && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Con plano</span>}
+            {has3d && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Recorrido 3D</span>}
+          </div>
+        )}
         <p className="mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
           <span className="inline-flex items-center gap-1.5"><Icon name="bed" size={15} /> {property.bedrooms} dorm.</span>
@@ -194,6 +282,22 @@ function PropertyCard({ property, onOpen }: { property: Property; onOpen: () => 
         <p className="mt-3 text-[11px] text-[#8b838d]">Anunciante: {property.owner.full_name} · {property.reviewCount} reseñas</p>
       </div>
     </article>
+  );
+}
+
+function PropertyCardSkeleton() {
+  return (
+    <div aria-hidden="true" className="animate-pulse overflow-hidden rounded-[22px] border border-[#ece7e4] bg-white">
+      <div className="h-[230px] bg-[#eee8f0]" />
+      <div className="space-y-3 p-5">
+        <div className="h-3 w-1/3 rounded bg-[#eee8f0]" />
+        <div className="h-5 w-4/5 rounded bg-[#eee8f0]" />
+        <div className="h-6 w-1/3 rounded bg-[#eee8f0]" />
+        <div className="h-px bg-[#f0ecef]" />
+        <div className="h-3 w-2/3 rounded bg-[#eee8f0]" />
+        <div className="h-11 rounded-xl bg-[#f5f1f6]" />
+      </div>
+    </div>
   );
 }
 
@@ -299,6 +403,8 @@ export default function PropertyApp() {
   const [error, setError] = useState("");
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(isSupabaseConfigured);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const favoriteIds = useFavoriteIds();
 
   const loadProperties = useCallback(async () => {
     if (!supabase) {
@@ -478,8 +584,22 @@ export default function PropertyApp() {
     const matchesBedrooms = !bedroomFilter || property.bedrooms >= bedroomFilter;
     const matchesCurrency = currencyFilter === "all" || property.currency === currencyFilter;
     const matchesMaxPrice = !maxPriceFilter || currencyFilter === "all" || property.price <= Number(maxPriceFilter);
-    return matchesOperation && matchesQuery && matchesType && matchesBedrooms && matchesCurrency && matchesMaxPrice;
-  }), [activeFilter, bedroomFilter, currencyFilter, maxPriceFilter, properties, propertyTypeFilter, query]);
+    const matchesFavorites = !favoritesOnly || favoriteIds.includes(property.id);
+    return matchesOperation && matchesQuery && matchesType && matchesBedrooms && matchesCurrency && matchesMaxPrice && matchesFavorites;
+  }), [activeFilter, bedroomFilter, currencyFilter, favoriteIds, favoritesOnly, maxPriceFilter, properties, propertyTypeFilter, query]);
+
+  const favoriteCount = properties.filter((property) => favoriteIds.includes(property.id)).length;
+  const hasActiveFilters = activeFilter !== "all" || query.trim() !== "" || propertyTypeFilter !== "all" || bedroomFilter !== 0 || currencyFilter !== "all" || maxPriceFilter !== "" || favoritesOnly;
+
+  function clearFilters() {
+    setActiveFilter("all");
+    setQuery("");
+    setPropertyTypeFilter("all");
+    setBedroomFilter(0);
+    setCurrencyFilter("all");
+    setMaxPriceFilter("");
+    setFavoritesOnly(false);
+  }
 
   function handlePropertySearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -797,23 +917,70 @@ export default function PropertyApp() {
               <h2 className="text-[31px] font-bold tracking-[-1.2px] sm:text-[36px]">Propiedades para vos</h2>
               <p className="mt-2 text-[14px] leading-6 text-[#756d79]">Explorá avisos, conocé sus espacios y contactá a quien los publica.</p>
             </div>
-            <span className="rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              {hasActiveFilters && (
+                <button type="button" onClick={clearFilters} className="rounded-full border border-[#e7deeb] px-3.5 py-2 text-[11px] font-bold text-[#684a7c] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
+              )}
+              <span className="rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
+            </div>
+          </div>
+
+          <div className="mt-7 flex items-end gap-3 border-b border-[#eee9f2]">
+            <div role="group" aria-label="Categorías de propiedades" className="scroll-row flex min-w-0 flex-1 gap-1 overflow-x-auto">
+              {propertyCategories.map((category) => {
+                const active = propertyTypeFilter === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => setPropertyTypeFilter(category.id)}
+                    aria-pressed={active}
+                    className={`-mb-px flex shrink-0 flex-col items-center gap-1.5 border-b-2 px-4 pb-3 pt-1 text-[11px] font-bold transition-colors ${active ? "border-[#684a7c] text-[#684a7c]" : "border-transparent text-[#887b8d] hover:text-[#684a7c]"}`}
+                  >
+                    <Icon name={category.icon} size={22} />
+                    {category.label}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setFavoritesOnly((value) => !value)}
+              aria-pressed={favoritesOnly}
+              className={`mb-3 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors ${favoritesOnly ? "border-[#684a7c] bg-[#684a7c] text-white" : "border-[#e7deeb] text-[#684a7c] hover:bg-[#f8f5f9]"}`}
+            >
+              <Icon name="heart" size={14} filled={favoritesOnly} /> Favoritos{favoriteCount > 0 && <span aria-label={`${favoriteCount} guardados`}>({favoriteCount})</span>}
+            </button>
           </div>
 
           {error && <p role="alert" className="mt-5 rounded-xl border border-[#f0caca] bg-[#fff4f3] px-4 py-3 text-[13px] text-[#9a3838]">{error}</p>}
           {notice && <p role="status" className="mt-5 rounded-xl border border-[#dce9de] bg-[#f1f8f2] px-4 py-3 text-[13px] text-[#42664a]">{notice}</p>}
 
           {loading ? (
-            <p className="mt-10 rounded-2xl bg-white p-8 text-center text-[14px] text-[#756d79]">Cargando propiedades…</p>
+            <div className="mt-8" role="status" aria-busy="true">
+              <span className="sr-only">Cargando propiedades…</span>
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {Array.from({ length: 6 }, (_, index) => <PropertyCardSkeleton key={index} />)}
+              </div>
+            </div>
           ) : visibleProperties.length ? (
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {visibleProperties.map((property) => <PropertyCard key={property.id} property={property} onOpen={() => { setSelectedProperty(property); setError(""); }} />)}
+              {visibleProperties.map((property) => (
+                <PropertyCard
+                  key={property.id}
+                  property={property}
+                  onOpen={() => { setSelectedProperty(property); setError(""); }}
+                  favorite={favoriteIds.includes(property.id)}
+                  onToggleFavorite={() => toggleFavorite(property.id)}
+                />
+              ))}
             </div>
           ) : (
             <div className="mt-8 rounded-[22px] border border-dashed border-[#d9cddd] bg-white px-6 py-14 text-center">
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1ecf7] text-[#684a7c]"><Icon name="home" size={21} /></span>
-              <h3 className="mt-4 text-[17px] font-bold">Todavía no hay propiedades para mostrar</h3>
-              <p className="mt-2 text-[13px] text-[#756d79]">Probá con otro filtro o volvé más tarde para ver nuevos avisos.</p>
+              <h3 className="mt-4 text-[17px] font-bold">{favoritesOnly ? "Todavía no guardaste favoritos" : "Todavía no hay propiedades para mostrar"}</h3>
+              <p className="mt-2 text-[13px] text-[#756d79]">{favoritesOnly ? "Tocá el corazón de una propiedad para guardarla y encontrarla acá." : "Probá con otro filtro o volvé más tarde para ver nuevos avisos."}</p>
+              {hasActiveFilters && <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[#684a7c] px-5 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">Limpiar filtros</button>}
             </div>
           )}
 

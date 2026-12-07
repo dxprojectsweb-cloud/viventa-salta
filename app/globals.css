@@ -59,6 +59,14 @@ a {
   background-size: cover;
 }
 
+.scroll-row {
+  scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
 .modal-backdrop {
   background: rgb(25 20 30 / 60%);
   backdrop-filter: blur(5px);
