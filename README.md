@@ -19,7 +19,7 @@ Abrí http://localhost:3000.
 ## Configuración de Supabase
 
 1. Creá un proyecto en [Supabase](https://supabase.com/).
-2. En un proyecto nuevo, ejecutá `supabase/schema.sql` desde **SQL Editor**. Crea perfiles, propiedades, consultas y reseñas con políticas RLS. Si la base ya está creada, no repitas ese esquema: ejecutá la migración `supabase/migrations/20261205224500_restore_sale_listings.sql` para habilitar nuevamente avisos de venta.
+2. En un proyecto nuevo, ejecutá `supabase/schema.sql` desde **SQL Editor**. Crea perfiles, propiedades, consultas, reseñas y consultas comerciales de licencias con políticas RLS. Si la base ya está creada, no repitas ese esquema: ejecutá las migraciones necesarias dentro de `supabase/migrations/`, incluida `20261207030000_license_leads.sql` para habilitar el formulario de `/licencias`.
 3. En **Project Settings → API**, copiá la URL del proyecto y la clave pública `anon`/publishable en `.env.local`:
 
    ```dotenv

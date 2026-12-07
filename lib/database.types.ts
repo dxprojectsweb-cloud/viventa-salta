@@ -1,4 +1,6 @@
 export type UserRole = "owner" | "client";
+export type LicenseModel = "use" | "white_label" | "api" | "custom";
+export type LeadStatus = "new" | "contacted" | "closed";
 
 export type Database = {
   public: {
@@ -165,10 +167,51 @@ export type Database = {
         };
         Relationships: [];
       };
+      license_leads: {
+        Row: {
+          id: string;
+          company: string;
+          contact_name: string;
+          email: string;
+          phone: string | null;
+          license_model: LicenseModel;
+          message: string;
+          status: LeadStatus;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          company: string;
+          contact_name: string;
+          email: string;
+          phone?: string | null;
+          license_model: LicenseModel;
+          message: string;
+          status?: LeadStatus;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          company?: string;
+          contact_name?: string;
+          email?: string;
+          phone?: string | null;
+          license_model?: LicenseModel;
+          message?: string;
+          status?: LeadStatus;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
-    Enums: Record<string, never>;
+    Enums: {
+      member_role: "owner" | "client";
+      property_operation: "sale" | "rent";
+      license_model: LicenseModel;
+      lead_status: LeadStatus;
+    };
     CompositeTypes: Record<string, never>;
   };
 };

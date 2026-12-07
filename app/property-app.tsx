@@ -658,6 +658,7 @@ export default function PropertyApp() {
             <a href="#propiedades" className="transition-colors hover:text-[#684a7c]">Propiedades</a>
             <a href="#experiencia" className="transition-colors hover:text-[#684a7c]">Cómo funciona</a>
             <a href="#publicar" className="transition-colors hover:text-[#684a7c]">Publicar</a>
+            <a href="/licencias" className="transition-colors hover:text-[#684a7c]">Licencias</a>
           </nav>
           <div className="flex items-center gap-2">
             <span className={`hidden rounded-full px-3 py-1.5 text-[10px] font-bold sm:inline-flex ${isSupabaseConfigured ? "bg-[#eaf4ed] text-[#427052]" : "bg-[#f4eee5] text-[#846542]"}`}>

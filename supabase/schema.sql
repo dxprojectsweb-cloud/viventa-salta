@@ -2,6 +2,8 @@ create extension if not exists "pgcrypto";
 
 create type public.member_role as enum ('owner', 'client');
 create type public.property_operation as enum ('sale', 'rent');
+create type public.license_model as enum ('use', 'white_label', 'api', 'custom');
+create type public.lead_status as enum ('new', 'contacted', 'closed');
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
@@ -60,10 +62,23 @@ create table public.reviews (
   constraint one_review_per_member_pair unique (reviewer_id, target_id)
 );
 
+create table public.license_leads (
+  id uuid primary key default gen_random_uuid(),
+  company text not null check (char_length(company) between 2 and 120),
+  contact_name text not null check (char_length(contact_name) between 2 and 100),
+  email text not null check (char_length(email) between 5 and 200 and position('@' in email) > 1),
+  phone text check (phone is null or char_length(phone) between 5 and 40),
+  license_model public.license_model not null,
+  message text not null check (char_length(message) between 10 and 2000),
+  status public.lead_status not null default 'new',
+  created_at timestamptz not null default now()
+);
+
 create index listings_published_created_idx on public.listings (published, created_at desc);
 create index listings_owner_idx on public.listings (owner_id);
 create index inquiries_tenant_idx on public.inquiries (tenant_id);
 create index reviews_target_idx on public.reviews (target_id);
+create index license_leads_created_idx on public.license_leads (created_at desc);
 
 create function public.create_profile_for_new_user()
 returns trigger
@@ -97,6 +112,7 @@ alter table public.profile_contacts enable row level security;
 alter table public.listings enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.reviews enable row level security;
+alter table public.license_leads enable row level security;
 
 -- Devuelve el rol del usuario autenticado sin pasar por las politicas RLS de
 -- profiles. Las politicas de insercion de listings e inquiries consultaban
@@ -237,3 +253,12 @@ create policy "Inquiry participants can review each other"
         )
     )
   );
+
+create policy "Anyone can send a license inquiry"
+  on public.license_leads for insert
+  to anon, authenticated
+  with check (status = 'new');
+
+revoke all on public.license_leads from anon, authenticated;
+grant insert (company, contact_name, email, phone, license_model, message)
+  on public.license_leads to anon, authenticated;
