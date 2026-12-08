@@ -77,10 +77,10 @@ export default function LicenseForm() {
         <label>No completar este campo<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       {status === "error" && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{error}</p>}
-      <button type="submit" disabled={status === "sending"} className="rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69] disabled:opacity-60 sm:col-span-2">
+      <button type="submit" disabled={status === "sending"} className="rounded-xl bg-[#061A35] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#041328] disabled:opacity-60 sm:col-span-2">
         {status === "sending" ? "Enviando…" : "Solicitar una demo"}
       </button>
-      <p className="text-[11px] leading-5 text-[#8b838d] sm:col-span-2">Usamos estos datos solo para responder tu consulta comercial. Enviar el formulario no genera ninguna obligación para ninguna de las partes.</p>
+      <p className="text-[11px] leading-5 text-[#66758A] sm:col-span-2">Usamos estos datos solo para responder tu consulta comercial. Enviar el formulario no genera ninguna obligación para ninguna de las partes.</p>
     </form>
   );
 }
