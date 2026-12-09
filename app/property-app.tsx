@@ -222,7 +222,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
               role="img"
               aria-label={`Fotografía de ${property.title}`}
               className="property-photo h-full w-full"
-              style={{ backgroundImage: "linear-gradient(135deg,#e9e1eb,#f6f2f7)" }}
+              style={{ backgroundImage: "linear-gradient(135deg,#102947,#061a35)" }}
             />
           )}
           <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
@@ -263,10 +263,10 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
       <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold text-[#887b8d]">{property.property_type} <span className="px-1">·</span> {property.neighborhood}</p>
+            <p className="property-meta text-[11px] font-semibold text-[#887b8d]">{property.property_type} <span className="px-1">·</span> {property.neighborhood}</p>
             <h3 className="mt-1.5 text-[18px] font-bold leading-snug tracking-[-.4px] text-[#292330]">{property.title}</h3>
           </div>
-          <span className="mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#75627d]" aria-label={property.reviewCount ? `Puntuación ${property.rating.toFixed(1)} de 5` : "Anunciante nuevo, sin reseñas"}>
+          <span className="property-rating mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#75627d]" aria-label={property.reviewCount ? `Puntuación ${property.rating.toFixed(1)} de 5` : "Anunciante nuevo, sin reseñas"}>
             <Icon name="star" size={14} /> {property.reviewCount ? property.rating.toFixed(1) : "Nuevo"}
           </span>
         </div>
@@ -276,16 +276,16 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
             {has3d && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Recorrido 3D</span>}
           </div>
         )}
-        <p className="mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
+        <p className="property-price mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+        <div className="property-details mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
           <span className="inline-flex items-center gap-1.5"><Icon name="bed" size={15} /> {property.bedrooms} dorm.</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="bath" size={15} /> {property.bathrooms} baños</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="area" size={15} /> {property.area} m²</span>
         </div>
-        <button type="button" onClick={onOpen} className="mt-5 flex w-full items-center justify-between rounded-xl bg-[#f5f1f6] px-4 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#ece4f0]">
+        <button type="button" onClick={onOpen} className="property-action mt-5 flex w-full items-center justify-between rounded-xl bg-[#f5f1f6] px-4 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#ece4f0]">
           Ver propiedad y plano <Icon name="arrow" size={16} />
         </button>
-        <p className="mt-3 text-[11px] text-[#8b838d]">Anunciante: {property.owner.full_name} · {property.reviewCount} reseñas</p>
+        <p className="property-owner mt-3 text-[11px] text-[#8b838d]">Anunciante: {property.owner.full_name} · {property.reviewCount} reseñas</p>
       </div>
     </article>
   );
@@ -773,13 +773,13 @@ export default function PropertyApp() {
   }
 
   return (
-    <div className="min-h-screen bg-[#fbfaf8] text-[#292330]">
+    <div className="luxury-site min-h-screen">
       {showDemoNotice && (
         <p role="note" className="bg-[#30243a] px-5 py-2 text-center text-[11px] font-semibold leading-5 text-white/90">
           Versión de demostración: las cuentas y avisos se eliminan automáticamente a los {demoRetentionDays} días. Evitá cargar datos personales reales.
         </p>
       )}
-      <header className="sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
+      <header className="luxury-header sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
           <a href="#inicio" className="flex items-center gap-2.5 text-[#292330] no-underline">
             <Image src="/viventa-emblem.png" alt="" width={56} height={32} unoptimized className="h-8 w-14 object-contain" />
@@ -810,19 +810,19 @@ export default function PropertyApp() {
       </header>
 
       <main id="inicio">
-        <section className="relative isolate overflow-hidden bg-[#241d2a]">
+        <section className="luxury-hero relative isolate overflow-hidden bg-[#241d2a]">
           <div className="hero-image absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
-          <div className="mx-auto grid min-h-[450px] max-w-[1240px] items-center gap-9 px-5 py-16 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-[76px]">
+          <div className="mx-auto grid min-h-[550px] max-w-[1240px] items-center gap-9 px-5 pb-24 pt-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pb-32 lg:pt-36">
             <div className="max-w-[640px]">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[11px] font-semibold text-[#f2eaf5]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#c4e0c8]" /> Viví mejor, encontrá tu lugar
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A441]/50 bg-[#061A35]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[1.8px] text-[#F5F7FA]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> Descubrí otra perspectiva
               </span>
-              <h1 className="mt-6 text-[43px] font-bold leading-[1.03] tracking-[-2px] text-white sm:text-[58px] lg:text-[64px]">
-                Tu próximo lugar
-                <span className="mt-2 block text-[#cbb5d8]">empieza acá.</span>
+              <h1 className="mt-6 max-w-[690px] text-[45px] font-bold leading-[1.03] tracking-[-2px] text-white sm:text-[62px] lg:text-[72px]">
+                Encontrá el espacio
+                <span className="mt-1 block text-[#F1C66E]">ideal para vos.</span>
               </h1>
-              <p className="mt-5 max-w-[520px] text-[16px] leading-7 text-white/75">
-                Encontrá un hogar en Salta con información clara, espacios para explorar y contacto sin vueltas.
+              <p className="mt-5 max-w-[520px] text-[16px] leading-7 text-white/80">
+                Viví, trabajá o disfrutá Salta con la ubicación y el espacio que buscás.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-white/75">
                 <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} /> Especialistas en Salta</span>
@@ -830,15 +830,15 @@ export default function PropertyApp() {
               </div>
             </div>
             <div className="hidden justify-end lg:flex">
-              <div className="max-w-[350px] rounded-[26px] border border-white/20 bg-white/10 p-6 text-white shadow-2xl backdrop-blur-md">
+              <div className="max-w-[350px] rounded-[26px] border border-[#D9A441]/40 bg-[#061A35]/65 p-6 text-white shadow-2xl backdrop-blur-md">
                 <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#cbb5d8]/20 text-[#e5d5ed]"><Icon name="home" size={21} /></span>
+                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#D9A441]/15 text-[#F1C66E]"><Icon name="home" size={21} /></span>
                   <div><p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-white/60">Elegí con confianza</p><p className="mt-1 text-[17px] font-bold">Tu búsqueda, mejor acompañada.</p></div>
                 </div>
                 <div className="mt-5 space-y-3">
                   {["Planos para imaginar cada espacio", "Ubicación y contacto del anunciante", "Reseñas entre propietarios e inquilinos"].map((item) => (
                     <p key={item} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/10 px-3.5 py-3 text-[12px] font-medium text-white/85">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#cbb5d8]" /> {item}
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> {item}
                     </p>
                   ))}
                 </div>
@@ -848,7 +848,7 @@ export default function PropertyApp() {
         </section>
 
         <section aria-label="Buscador de propiedades" className="relative z-10 mx-auto -mt-8 max-w-[1240px] px-5 lg:px-8">
-          <form onSubmit={handlePropertySearch} className="rounded-[22px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
+          <form onSubmit={handlePropertySearch} className="luxury-search-panel rounded-[22px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ecef] pb-4">
               <div className="flex flex-wrap gap-1 rounded-xl bg-[#f7f5f8] p-1" aria-label="Operación">
                 {[
@@ -921,10 +921,10 @@ export default function PropertyApp() {
           </form>
         </section>
 
-        <section id="propiedades" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-20 pt-14 lg:px-8 lg:pt-[72px]">
+        <section id="propiedades" className="luxury-listings mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-20 pt-14 lg:px-8 lg:pt-[72px]">
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#927ba1]">Encontrá tu próximo hogar</p>
+              <p className="listing-eyebrow mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#927ba1]">Encontrá tu próximo hogar</p>
               <h2 className="text-[31px] font-bold tracking-[-1.2px] sm:text-[36px]">Propiedades para vos</h2>
               <p className="mt-2 text-[14px] leading-6 text-[#756d79]">Explorá avisos, conocé sus espacios y contactá a quien los publica.</p>
             </div>
@@ -932,7 +932,7 @@ export default function PropertyApp() {
               {hasActiveFilters && (
                 <button type="button" onClick={clearFilters} className="rounded-full border border-[#e7deeb] px-3.5 py-2 text-[11px] font-bold text-[#684a7c] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
               )}
-              <span className="rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
+              <span className="property-count rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
             </div>
           </div>
 
@@ -987,7 +987,7 @@ export default function PropertyApp() {
               ))}
             </div>
           ) : (
-            <div className="mt-8 rounded-[22px] border border-dashed border-[#d9cddd] bg-white px-6 py-14 text-center">
+            <div className="luxury-empty-state mt-8 rounded-[22px] border border-dashed border-[#d9cddd] bg-white px-6 py-14 text-center">
               <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1ecf7] text-[#684a7c]"><Icon name="home" size={21} /></span>
               <h3 className="mt-4 text-[17px] font-bold">{favoritesOnly ? "Todavía no guardaste favoritos" : "Todavía no hay propiedades para mostrar"}</h3>
               <p className="mt-2 text-[13px] text-[#756d79]">{favoritesOnly ? "Tocá el corazón de una propiedad para guardarla y encontrarla acá." : "Probá con otro filtro o volvé más tarde para ver nuevos avisos."}</p>
@@ -998,10 +998,10 @@ export default function PropertyApp() {
           {!isSupabaseConfigured && <p className="mt-5 text-center text-[11px] leading-5 text-[#8b838d]">Vista de presentación con propiedades y puntuaciones ilustrativas. Configurá Supabase para habilitar cuentas, publicaciones y reseñas reales.</p>}
         </section>
 
-        <section id="experiencia" className="border-y border-[#eee9f2] bg-white">
+        <section id="experiencia" className="luxury-experience border-y border-[#eee9f2] bg-white">
           <div className="mx-auto max-w-[1240px] px-5 py-14 lg:px-8 lg:py-16">
             <div className="mx-auto max-w-2xl text-center">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#927ba1]">Una experiencia completa</p>
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#D9A441]">Una experiencia completa</p>
               <h2 className="text-[29px] font-bold tracking-[-1px] sm:text-[34px]">Más que encontrar una dirección</h2>
               <p className="mt-3 text-[14px] leading-6 text-[#756d79]">Información clara para que cada decisión empiece con el pie derecho.</p>
             </div>
@@ -1012,7 +1012,7 @@ export default function PropertyApp() {
                 { title: "Conocé a las personas", text: "Contactá al anunciante y consultá las valoraciones de la comunidad." },
               ].map((item, index) => (
                 <article key={item.title} className="rounded-[18px] border border-[#eee9f2] bg-[#fbfaf8] p-5">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#f1ecf7] text-[12px] font-extrabold text-[#684a7c]">0{index + 1}</span>
+                  <span className="experience-number grid h-9 w-9 place-items-center rounded-xl bg-[#f1ecf7] text-[12px] font-extrabold text-[#684a7c]">0{index + 1}</span>
                   <h3 className="mt-4 text-[16px] font-bold">{item.title}</h3>
                   <p className="mt-2 text-[12px] leading-5 text-[#756d79]">{item.text}</p>
                 </article>
@@ -1022,9 +1022,9 @@ export default function PropertyApp() {
         </section>
 
         <section id="publicar" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-14 lg:px-8 lg:py-16">
-          <div className="flex flex-col gap-6 rounded-[24px] bg-[#30243a] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+          <div className="luxury-publish flex flex-col gap-6 rounded-[24px] bg-[#30243a] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-[650px]">
-              <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#d2bde0]">¿Tenés una propiedad?</p>
+              <p className="publish-eyebrow mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#d2bde0]">¿Tenés una propiedad?</p>
               <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[32px]">Publicala y conectá con tu próximo cliente.</h2>
               <p className="mt-3 text-[13px] leading-6 text-white/70">Creá una cuenta de propietario o vendedor para compartir fotos, planos, ubicación y tus datos de contacto.</p>
             </div>
@@ -1039,7 +1039,7 @@ export default function PropertyApp() {
         </section>
       </main>
 
-      <footer className="bg-[#211b29] text-white">
+      <footer className="luxury-footer bg-[#211b29] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="#inicio" className="flex w-fit items-center gap-2.5 text-white no-underline">
             <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-7 w-12 object-contain" />

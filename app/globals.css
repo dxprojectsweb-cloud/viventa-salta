@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf8fc;
-  --foreground: #252036;
+  --background: #F5F7FA;
+  --foreground: #061A35;
+  --midnight: #061A35;
+  --cloud: #F5F7FA;
+  --gold: #D9A441;
 }
 
 @theme inline {
@@ -36,27 +39,281 @@ a {
 }
 
 ::selection {
-  background: #e6d9ed;
-  color: #252036;
+  background: #D9A441;
+  color: #061A35;
 }
 
 :focus-visible {
-  outline: 2px solid #806995;
+  outline: 2px solid #D9A441;
   outline-offset: 3px;
 }
 
 .hero-image {
   background-image:
-    linear-gradient(90deg, #211b29 5%, rgba(33, 27, 41, .88) 45%, rgba(33, 27, 41, .24) 100%),
+    linear-gradient(90deg, rgba(6, 26, 53, .96) 5%, rgba(6, 26, 53, .78) 45%, rgba(6, 26, 53, .18) 100%),
+    linear-gradient(0deg, #061A35 0%, transparent 45%),
     url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85");
   background-position: center;
   background-size: cover;
 }
 
 .property-photo {
-  background-color: #eee8f0;
+  background-color: #102947;
   background-position: center;
   background-size: cover;
+}
+
+.luxury-site {
+  min-height: 100vh;
+  background: #061A35;
+  color: #F5F7FA;
+}
+
+.luxury-header {
+  margin-bottom: -72px;
+  border-color: rgb(245 247 250 / 14%);
+  background: linear-gradient(180deg, rgb(6 26 53 / 94%), rgb(6 26 53 / 72%));
+  color: #F5F7FA;
+  backdrop-filter: blur(12px);
+}
+
+.luxury-header nav {
+  color: rgb(245 247 250 / 78%);
+}
+
+.luxury-header nav a:hover {
+  color: #D9A441;
+}
+
+.luxury-header > div > a {
+  color: #F5F7FA;
+}
+
+.luxury-header button {
+  border: 1px solid rgb(245 247 250 / 24%);
+  color: #F5F7FA;
+}
+
+.luxury-header button:last-child {
+  border-color: #D9A441;
+  background: #D9A441;
+  color: #061A35;
+}
+
+.luxury-hero {
+  background: #061A35;
+}
+
+.luxury-hero .hero-image {
+  opacity: .9;
+}
+
+.luxury-hero h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.04em;
+}
+
+.luxury-search-panel {
+  border-color: rgb(217 164 65 / 48%);
+  background: rgb(6 26 53 / 91%);
+  color: #F5F7FA;
+  box-shadow: 0 22px 70px rgb(0 0 0 / 35%);
+  backdrop-filter: blur(18px);
+}
+
+.luxury-search-panel .form-label {
+  color: rgb(245 247 250 / 84%);
+}
+
+.luxury-search-panel > div:first-child {
+  border-color: rgb(245 247 250 / 16%);
+}
+
+.luxury-search-panel select,
+.luxury-search-panel input[type="number"] {
+  border-color: rgb(245 247 250 / 22%);
+  background-color: rgb(245 247 250 / 7%);
+  color: #F5F7FA;
+}
+
+.luxury-search-panel select option {
+  background: #061A35;
+  color: #F5F7FA;
+}
+
+.luxury-search-panel input::placeholder {
+  color: rgb(245 247 250 / 52%);
+}
+
+.luxury-search-panel [aria-label="Barrio o zona"] {
+  border-color: rgb(245 247 250 / 22%);
+  color: #D9A441;
+}
+
+.luxury-search-panel [aria-label="Barrio o zona"] input {
+  color: #F5F7FA;
+}
+
+.luxury-search-panel [aria-label="Operación"] {
+  background: rgb(245 247 250 / 8%);
+}
+
+.luxury-search-panel button[aria-pressed="true"],
+.luxury-search-panel button[type="submit"] {
+  background: #D9A441;
+  color: #061A35;
+}
+
+.luxury-search-panel button[aria-pressed="false"] {
+  color: rgb(245 247 250 / 76%);
+}
+
+.luxury-search-panel button:not([type="submit"]):not([aria-pressed]) {
+  border-color: rgb(217 164 65 / 38%);
+  color: #F5F7FA;
+}
+
+.luxury-listings {
+  color: #F5F7FA;
+}
+
+.luxury-listings h2,
+.luxury-listings h3 {
+  color: #F5F7FA;
+}
+
+.luxury-listings .listing-eyebrow,
+.luxury-listings .property-count {
+  background: rgb(217 164 65 / 14%);
+  color: #D9A441;
+}
+
+.luxury-listings > div:first-child p:last-child {
+  color: rgb(245 247 250 / 65%);
+}
+
+.luxury-listings [role="group"] {
+  border-color: rgb(245 247 250 / 18%);
+}
+
+.luxury-listings [role="group"] button[aria-pressed="true"] {
+  border-color: #D9A441;
+  color: #D9A441;
+}
+
+.luxury-listings [role="group"] button[aria-pressed="false"] {
+  color: rgb(245 247 250 / 65%);
+}
+
+.luxury-listings [role="group"] button[aria-pressed="false"]:hover {
+  color: #F1C66E;
+}
+
+.luxury-listings > div:first-child > div > button,
+.luxury-listings > div:first-child > div > span {
+  border-color: rgb(217 164 65 / 42%);
+  background: rgb(217 164 65 / 10%);
+  color: #F1C66E;
+}
+
+.luxury-listings .property-card > div:first-child > button[aria-pressed] {
+  color: #D9A441;
+}
+
+.luxury-listings .luxury-empty-state {
+  border-color: rgb(217 164 65 / 36%);
+  background: #0B2340;
+}
+
+.luxury-listings .luxury-empty-state p {
+  color: rgb(245 247 250 / 68%);
+}
+
+.luxury-listings .luxury-empty-state > span {
+  background: rgb(217 164 65 / 14%);
+  color: #D9A441;
+}
+
+.luxury-listings .animate-pulse > div {
+  background-color: #102947;
+}
+
+.luxury-listings .property-card {
+  border-color: rgb(217 164 65 / 30%);
+  background: #0B2340;
+}
+
+.luxury-listings .property-card h3 {
+  color: #F5F7FA;
+}
+
+.luxury-listings .property-card .property-price,
+.luxury-listings .property-card .property-rating {
+  color: #D9A441;
+}
+
+.luxury-listings .property-card .property-details {
+  border-color: rgb(245 247 250 / 15%);
+  color: rgb(245 247 250 / 70%);
+}
+
+.luxury-listings .property-card .property-action {
+  background: rgb(217 164 65 / 14%);
+  color: #F1C66E;
+}
+
+.luxury-listings .property-card .property-action:hover {
+  background: rgb(217 164 65 / 24%);
+}
+
+.luxury-listings .property-card .property-meta,
+.luxury-listings .property-card .property-owner {
+  color: rgb(245 247 250 / 60%);
+}
+
+.luxury-experience {
+  border-color: rgb(245 247 250 / 12%);
+  background: #0B2340;
+  color: #F5F7FA;
+}
+
+.luxury-experience article {
+  border-color: rgb(245 247 250 / 12%);
+  background: #061A35;
+}
+
+.luxury-experience .experience-number {
+  background: rgb(217 164 65 / 14%);
+  color: #D9A441;
+}
+
+.luxury-experience p {
+  color: rgb(245 247 250 / 68%);
+}
+
+.luxury-experience h2,
+.luxury-experience h3 {
+  color: #F5F7FA;
+}
+
+.luxury-publish {
+  border: 1px solid rgb(217 164 65 / 42%);
+  background: linear-gradient(120deg, #0B2340, #102D4E);
+}
+
+.luxury-publish .publish-eyebrow {
+  color: #D9A441;
+}
+
+.luxury-publish button {
+  background: #D9A441;
+  color: #061A35;
+}
+
+.luxury-footer {
+  border-top: 1px solid rgb(217 164 65 / 30%);
+  background: #041328;
 }
 
 .scroll-row {
