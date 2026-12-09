@@ -1045,7 +1045,14 @@ export default function PropertyApp() {
             <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-7 w-12 object-contain" />
             <span className="text-[18px] font-bold tracking-[-.6px]">viventa</span>
           </a>
-          <p className="max-w-[610px] text-[11px] leading-5 text-white/55">Cada anunciante es responsable por la información, disponibilidad y condiciones de su publicación. Las reseñas reflejan experiencias de usuarios.</p>
+          <div className="max-w-[610px] text-[11px] leading-5 text-white/55">
+            <p>Cada anunciante es responsable por la información, disponibilidad y condiciones de su publicación. Las reseñas reflejan experiencias de usuarios.</p>
+            <p className="mt-1 text-[10px]">
+              <a href="https://commons.wikimedia.org/wiki/File:Salta,y_su_Catedral..JPG" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white">Foto nocturna del Convento de San Francisco (recortada y oscurecida): Preiva / Wikimedia Commons</a>
+              {" · "}
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-white">CC BY-SA 4.0</a>
+            </p>
+          </div>
           <a href="#propiedades" className="inline-flex items-center gap-2 text-[12px] font-semibold text-white/75 no-underline hover:text-white">Volver arriba <Icon name="arrow" size={14} /></a>
         </div>
       </footer>
