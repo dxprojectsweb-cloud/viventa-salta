@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F7FA;
-  --foreground: #061A35;
-  --midnight: #061A35;
-  --cloud: #F5F7FA;
-  --gold: #D9A441;
+  --background: #faf8fc;
+  --foreground: #252036;
 }
 
 @theme inline {
@@ -39,25 +36,25 @@ a {
 }
 
 ::selection {
-  background: #D9A441;
-  color: #061A35;
+  background: #e6d9ed;
+  color: #252036;
 }
 
 :focus-visible {
-  outline: 2px solid #D9A441;
+  outline: 2px solid #806995;
   outline-offset: 3px;
 }
 
 .hero-image {
   background-image:
-    linear-gradient(90deg, #061A35 5%, rgba(6, 26, 53, .88) 45%, rgba(6, 26, 53, .24) 100%),
+    linear-gradient(90deg, #211b29 5%, rgba(33, 27, 41, .88) 45%, rgba(33, 27, 41, .24) 100%),
     url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85");
   background-position: center;
   background-size: cover;
 }
 
 .property-photo {
-  background-color: #F5F7FA;
+  background-color: #eee8f0;
   background-position: center;
   background-size: cover;
 }
@@ -83,7 +80,7 @@ a {
 .form-label {
   display: grid;
   gap: .4rem;
-  color: #061A35;
+  color: #62586c;
   font-size: .75rem;
   font-weight: 700;
 }
@@ -91,22 +88,22 @@ a {
 .form-input {
   width: 100%;
   min-height: 2.75rem;
-  border: 1px solid #DCE2E9;
+  border: 1px solid #e8e1e9;
   border-radius: .75rem;
   background: #fff;
   padding: .7rem .8rem;
-  color: #061A35;
+  color: #292330;
   font-size: .8rem;
   font-weight: 500;
 }
 
 .form-input::placeholder {
-  color: #748195;
+  color: #a79dac;
 }
 
 .form-input:focus {
-  border-color: #D9A441;
-  outline: 2px solid rgb(217 164 65 / 30%);
+  border-color: #a087b0;
+  outline: 2px solid #e6d9ed;
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -32,6 +32,16 @@ Abrí http://localhost:3000.
 
 La aplicación nunca usa la clave `service_role` en el navegador. Las imágenes y los planos se ingresan como URLs HTTPS; los recorridos 3D se enlazan a un visor externo.
 
+## Cuentas de demostración temporales (opcional)
+
+Para una web pública de demo donde cualquiera pueda crear usuarios sin acumular datos de prueba:
+
+1. En **SQL Editor** de Supabase, ejecutá `supabase/migrations/20261208110000_demo_account_expiry.sql`. Desde ese momento, cada cuenta nueva vence a los 7 días y se elimina sola, junto con sus avisos, consultas y reseñas. Una tarea de `pg_cron` revisa los vencimientos cada hora. Las cuentas que ya existían no vencen.
+2. Para conservar una cuenta nueva (por ejemplo la tuya), ejecutá `update public.profiles set demo_expires_at = null where id = '<uuid del usuario>';`. Para cambiar la duración, ver los comentarios al inicio de la migración.
+3. Para mostrar el aviso de demo en la web, definí la variable `NEXT_PUBLIC_DEMO_RETENTION_DAYS` con la misma cantidad de días (en `.env.local` para pruebas locales, y como **variable** —no secret— de GitHub Actions en **Settings → Secrets and variables → Actions → Variables** para el sitio publicado). Sin esa variable no se muestra ningún aviso.
+
+No apliques esta migración en una base con usuarios reales que deban conservarse. Para apagar la limpieza automática: `select cron.unschedule('purge-expired-demo-accounts');`.
+
 ## Build y despliegue en Cloudflare Pages
 
 Next.js genera una exportación estática en `out/`, compatible con Cloudflare Pages:

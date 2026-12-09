@@ -28,6 +28,7 @@ REGLAS DE MANTENIMIENTO
 - Preservar RLS en Supabase y validar permisos tanto en las politicas como en la interfaz.
 - No ejecutar de nuevo `supabase/schema.sql` sobre una base de datos que ya tiene tablas creadas: es el esquema inicial y no es una migracion idempotente. Para reactivar la venta en bases existentes, aplicar `supabase/migrations/20261205224500_restore_sale_listings.sql` desde Supabase SQL Editor.
 - Conservar los avisos existentes de ambas operaciones y evitar migraciones destructivas de datos.
+- La migracion `20261208110000_demo_account_expiry.sql` es opcional y solo para entornos de demo: elimina cuentas vencidas. No aplicarla en una base con usuarios reales.
 - No desplegar ni cambiar configuracion de produccion sin confirmar que existen los secrets necesarios y que la ejecucion de GitHub Actions incluye el paso de deploy, no solo el build.
 
 VERIFICACION LOCAL EN WINDOWS

@@ -11,18 +11,22 @@ export type Database = {
           full_name: string;
           role: UserRole;
           created_at: string;
+          // Solo existe si se aplicó la migración opcional de cuentas de demo.
+          demo_expires_at?: string | null;
         };
         Insert: {
           id: string;
           full_name: string;
           role: UserRole;
           created_at?: string;
+          demo_expires_at?: string | null;
         };
         Update: {
           id?: string;
           full_name?: string;
           role?: UserRole;
           created_at?: string;
+          demo_expires_at?: string | null;
         };
         Relationships: [];
       };
