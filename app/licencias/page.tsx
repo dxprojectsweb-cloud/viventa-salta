@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import LicenseForm from "./license-form";
 import { Differentiators, Faq, Hero, Included, Models, Process, RealStatus } from "./license-sections";
@@ -19,7 +20,10 @@ export default function LicensesPage() {
     <div className="min-h-screen bg-[#F5F7FA] text-[#061A35]">
       <header className="sticky top-0 z-30 border-b border-[#E2E8EF] bg-[#F5F7FA]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
-          <Link href="/" className="text-[22px] font-bold tracking-[-.8px] text-[#061A35] no-underline">viventa</Link>
+          <Link href="/" className="flex items-center gap-2.5 text-[22px] font-bold tracking-[-.8px] text-[#061A35] no-underline">
+            <Image src="/viventa-emblem.png" alt="" width={56} height={32} unoptimized className="h-8 w-14 object-contain" />
+            viventa
+          </Link>
           <div className="flex items-center gap-2">
             <Link href="/" className="hidden rounded-full px-4 py-2.5 text-[12px] font-bold text-[#061A35] hover:bg-[#F5F7FA] sm:inline-flex">Ver propiedades</Link>
             <a href="#contacto" className="rounded-full bg-[#061A35] px-4 py-2.5 text-[12px] font-bold text-white no-underline hover:bg-[#041328]">Contacto</a>

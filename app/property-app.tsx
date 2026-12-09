@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import Image from "next/image";
 import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
@@ -781,7 +782,7 @@ export default function PropertyApp() {
       <header className="sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
           <a href="#inicio" className="flex items-center gap-2.5 text-[#292330] no-underline">
-            <span className="grid h-10 w-10 place-items-center rounded-[13px] bg-[#684a7c] text-white"><Icon name="home" size={20} /></span>
+            <Image src="/viventa-emblem.png" alt="" width={56} height={32} unoptimized className="h-8 w-14 object-contain" />
             <span className="text-[22px] font-bold tracking-[-.8px]">viventa</span>
           </a>
           <nav aria-label="Navegación principal" className="hidden items-center gap-7 text-[13px] font-semibold text-[#716a75] md:flex">
@@ -1041,7 +1042,7 @@ export default function PropertyApp() {
       <footer className="bg-[#211b29] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="#inicio" className="flex w-fit items-center gap-2.5 text-white no-underline">
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-white/10 text-[#d2bde0]"><Icon name="home" size={16} /></span>
+            <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-7 w-12 object-contain" />
             <span className="text-[18px] font-bold tracking-[-.6px]">viventa</span>
           </a>
           <p className="max-w-[610px] text-[11px] leading-5 text-white/55">Cada anunciante es responsable por la información, disponibilidad y condiciones de su publicación. Las reseñas reflejan experiencias de usuarios.</p>
