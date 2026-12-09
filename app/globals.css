@@ -50,11 +50,12 @@ a {
 
 .hero-image {
   background-image:
-    linear-gradient(90deg, rgba(6, 26, 53, .96) 5%, rgba(6, 26, 53, .78) 45%, rgba(6, 26, 53, .18) 100%),
-    linear-gradient(0deg, #061A35 0%, transparent 45%),
+    linear-gradient(90deg, #061A35 0%, rgb(6 26 53 / 90%) 34%, rgb(6 26 53 / 48%) 61%, rgb(6 26 53 / 8%) 100%),
+    linear-gradient(0deg, #061A35 0%, transparent 34%),
     url("/san-francisco-salta-night.jpg");
-  background-position: center 38%;
-  background-size: cover;
+  background-position: center, center, right 38%;
+  background-repeat: no-repeat;
+  background-size: cover, cover, auto 175%;
 }
 
 .property-photo {
@@ -110,7 +111,8 @@ a {
 
 @media (max-width: 640px) {
   .luxury-hero .hero-image {
-    background-position: center 32%;
+    background-position: center, center, right 32%;
+    background-size: cover, cover, auto 145%;
   }
 }
 
@@ -129,7 +131,13 @@ a {
 }
 
 .luxury-search-panel .form-label {
+  min-width: 0;
   color: rgb(245 247 250 / 84%);
+}
+
+.luxury-search-panel .form-input {
+  min-height: 2.65rem;
+  padding: .55rem .65rem;
 }
 
 .luxury-search-panel > div:first-child {

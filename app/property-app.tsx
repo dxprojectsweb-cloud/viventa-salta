@@ -812,8 +812,8 @@ export default function PropertyApp() {
       <main id="inicio">
         <section className="luxury-hero relative isolate overflow-hidden bg-[#241d2a]">
           <div className="hero-image absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
-          <div className="mx-auto grid min-h-[550px] max-w-[1240px] items-center gap-9 px-5 pb-24 pt-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pb-32 lg:pt-36">
-            <div className="max-w-[640px]">
+          <div className="mx-auto grid min-h-[500px] max-w-[1240px] items-center gap-9 px-5 pb-24 pt-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pb-28 lg:pt-32">
+            <div className="relative z-10 max-w-[640px]">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A441]/50 bg-[#061A35]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[1.8px] text-[#F5F7FA]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> Descubrí otra perspectiva
               </span>
@@ -825,30 +825,20 @@ export default function PropertyApp() {
                 Viví, trabajá o disfrutá Salta con la ubicación y el espacio que buscás.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-semibold text-white/75">
-                <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} /> Especialistas en Salta</span>
+                <span className="inline-flex items-center gap-2"><Icon name="pin" size={15} /> Salta Capital, Argentina</span>
                 <span>Planos · Ubicación · Contacto</span>
               </div>
             </div>
-            <div className="hidden justify-end lg:flex">
-              <div className="max-w-[350px] rounded-[26px] border border-[#D9A441]/40 bg-[#061A35]/65 p-6 text-white shadow-2xl backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#D9A441]/15 text-[#F1C66E]"><Icon name="home" size={21} /></span>
-                  <div><p className="text-[11px] font-semibold uppercase tracking-[1.2px] text-white/60">Elegí con confianza</p><p className="mt-1 text-[17px] font-bold">Tu búsqueda, mejor acompañada.</p></div>
-                </div>
-                <div className="mt-5 space-y-3">
-                  {["Planos para imaginar cada espacio", "Ubicación y contacto del anunciante", "Reseñas entre propietarios e inquilinos"].map((item) => (
-                    <p key={item} className="flex items-center gap-3 rounded-xl border border-white/10 bg-black/10 px-3.5 py-3 text-[12px] font-medium text-white/85">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> {item}
-                    </p>
-                  ))}
-                </div>
-              </div>
+            <div className="hidden items-end justify-end self-end pb-2 lg:flex">
+              <span className="hero-location inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#061A35]/50 px-4 py-2.5 text-[11px] font-medium text-white/90 backdrop-blur-md">
+                <Icon name="pin" size={14} /> Basílica y Convento de San Francisco
+              </span>
             </div>
           </div>
         </section>
 
-        <section aria-label="Buscador de propiedades" className="relative z-10 mx-auto -mt-8 max-w-[1240px] px-5 lg:px-8">
-          <form onSubmit={handlePropertySearch} className="luxury-search-panel rounded-[22px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
+        <section aria-label="Buscador de propiedades" className="relative z-10 mx-auto -mt-16 max-w-[1240px] px-5 lg:px-8">
+          <form onSubmit={handlePropertySearch} className="luxury-search-panel rounded-[20px] border border-[#ece6ef] bg-white p-4 shadow-[0_18px_55px_rgba(35,25,45,0.13)] sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#f0ecef] pb-4">
               <div className="flex flex-wrap gap-1 rounded-xl bg-[#f7f5f8] p-1" aria-label="Operación">
                 {[
@@ -869,15 +859,15 @@ export default function PropertyApp() {
               </div>
               <span className="text-[11px] font-semibold text-[#93899a]">Explorá opciones en Salta Capital</span>
             </div>
-            <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-[1.2fr_.9fr_.7fr_.65fr_1fr_auto] xl:items-end">
-              <label className="form-label">
+            <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.95fr)_minmax(0,.7fr)_minmax(0,.7fr)_minmax(0,1fr)_auto] lg:items-end">
+              <label className="form-label min-w-0">
                 Barrio o zona
                 <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#e8e1e9] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
                   <Icon name="pin" size={17} />
                   <input aria-label="Barrio o zona" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Tres Cerritos" className="w-full border-0 bg-transparent text-[13px] font-medium text-[#292330] outline-none placeholder:text-[#a79dac]" />
                 </span>
               </label>
-              <label className="form-label">Tipo de propiedad
+              <label className="form-label min-w-0">Tipo de propiedad
                 <select value={propertyTypeFilter} onChange={(event) => setPropertyTypeFilter(event.target.value)} className="form-input">
                   <option value="all">Todos los tipos</option>
                   <option value="casa">Casa</option>
@@ -886,7 +876,7 @@ export default function PropertyApp() {
                   <option value="terreno">Terreno</option>
                 </select>
               </label>
-              <label className="form-label">Dormitorios
+              <label className="form-label min-w-0">Dormitorios
                 <select value={bedroomFilter} onChange={(event) => setBedroomFilter(Number(event.target.value))} className="form-input">
                   <option value={0}>Cualquiera</option>
                   <option value={1}>1 o más</option>
@@ -895,14 +885,14 @@ export default function PropertyApp() {
                   <option value={4}>4 o más</option>
                 </select>
               </label>
-              <label className="form-label">Moneda
+              <label className="form-label min-w-0">Moneda
                 <select value={currencyFilter} onChange={(event) => setCurrencyFilter(event.target.value)} className="form-input">
                   <option value="all">Cualquiera</option>
                   <option value="ARS">Pesos argentinos</option>
                   <option value="USD">Dólares</option>
                 </select>
               </label>
-              <label className="form-label">Precio máximo
+              <label className="form-label min-w-0">Precio máximo
                 <input type="number" min="0" step="1000" value={maxPriceFilter} onChange={(event) => setMaxPriceFilter(event.target.value)} placeholder="Sin límite" className="form-input" />
               </label>
               <button type="submit" className="flex h-[48px] items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#563a69]">
