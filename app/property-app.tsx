@@ -6,6 +6,8 @@ import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { toggleFavorite, useFavoriteIds } from "./favorites";
+import PwaInstallPrompt from "./pwa-install";
+import ScrollStory from "./_components/scroll-story";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 type ProfileContact = Database["public"]["Tables"]["profile_contacts"]["Row"];
@@ -35,7 +37,7 @@ const showDemoNotice = Number.isInteger(demoRetentionDays) && demoRetentionDays 
 
 const demoOwner: Property["owner"] = {
   id: "demo-owner-1",
-  full_name: "Equipo Viventa",
+  full_name: "Equipo ALTORA",
   phone: null,
   public_email: "consultas@example.com",
 };
@@ -228,14 +230,14 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
           <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
             {property.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}
           </span>
-          {property.demo && <span className="absolute bottom-4 left-4 rounded-full bg-[#30243a]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
+          {property.demo && <span className="absolute bottom-4 left-4 rounded-full bg-[#681F32]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
         </button>
         <button
           type="button"
           onClick={onToggleFavorite}
           aria-pressed={favorite}
           aria-label={favorite ? `Quitar de favoritos: ${property.title}` : `Guardar en favoritos: ${property.title}`}
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#684a7c] shadow-sm transition-transform hover:scale-105 hover:bg-white"
+          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#8B642A] shadow-sm transition-transform hover:scale-105 hover:bg-white"
         >
           <Icon name="heart" size={18} filled={favorite} />
         </button>
@@ -266,23 +268,23 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
             <p className="property-meta text-[11px] font-semibold text-[#887b8d]">{property.property_type} <span className="px-1">·</span> {property.neighborhood}</p>
             <h3 className="mt-1.5 text-[18px] font-bold leading-snug tracking-[-.4px] text-[#292330]">{property.title}</h3>
           </div>
-          <span className="property-rating mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#75627d]" aria-label={property.reviewCount ? `Puntuación ${property.rating.toFixed(1)} de 5` : "Anunciante nuevo, sin reseñas"}>
+          <span className="property-rating mt-1 flex shrink-0 items-center gap-1 text-[12px] font-bold text-[#A17A39]" aria-label={property.reviewCount ? `Puntuación ${property.rating.toFixed(1)} de 5` : "Anunciante nuevo, sin reseñas"}>
             <Icon name="star" size={14} /> {property.reviewCount ? property.rating.toFixed(1) : "Nuevo"}
           </span>
         </div>
         {(hasPlan || has3d) && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {hasPlan && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Con plano</span>}
-            {has3d && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Recorrido 3D</span>}
+            {hasPlan && <span className="rounded-full bg-[#F4F0E6] px-2.5 py-1 text-[10px] font-bold text-[#A17A39]">Con plano</span>}
+            {has3d && <span className="rounded-full bg-[#F4F0E6] px-2.5 py-1 text-[10px] font-bold text-[#A17A39]">Recorrido 3D</span>}
           </div>
         )}
-        <p className="property-price mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#684a7c]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+        <p className="property-price mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#8B642A]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
         <div className="property-details mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
           <span className="inline-flex items-center gap-1.5"><Icon name="bed" size={15} /> {property.bedrooms} dorm.</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="bath" size={15} /> {property.bathrooms} baños</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="area" size={15} /> {property.area} m²</span>
         </div>
-        <button type="button" onClick={onOpen} className="property-action mt-5 flex w-full items-center justify-between rounded-xl bg-[#f5f1f6] px-4 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#ece4f0]">
+        <button type="button" onClick={onOpen} className="property-action mt-5 flex w-full items-center justify-between rounded-xl bg-[#F4F0E6] px-4 py-3 text-[13px] font-bold text-[#8B642A] transition-colors hover:bg-[#E9DFC9]">
           Ver propiedad y plano <Icon name="arrow" size={16} />
         </button>
         <p className="property-owner mt-3 text-[11px] text-[#8b838d]">Anunciante: {property.owner.full_name} · {property.reviewCount} reseñas</p>
@@ -301,7 +303,7 @@ function PropertyCardSkeleton() {
         <div className="h-6 w-1/3 rounded bg-[#eee8f0]" />
         <div className="h-px bg-[#f0ecef]" />
         <div className="h-3 w-2/3 rounded bg-[#eee8f0]" />
-        <div className="h-11 rounded-xl bg-[#f5f1f6]" />
+        <div className="h-11 rounded-xl bg-[#F4F0E6]" />
       </div>
     </div>
   );
@@ -380,7 +382,7 @@ function Modal({ title, onClose, children, wide = false }: { title: string; onCl
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <h2 className="text-[22px] font-bold tracking-[-.7px] text-[#292330]">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f5f1f6] text-[#5b4b62] hover:bg-[#ece4f0]"><Icon name="close" size={18} /></button>
+          <button type="button" onClick={onClose} aria-label="Cerrar" className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F4F0E6] text-[#5b4b62] hover:bg-[#E9DFC9]"><Icon name="close" size={18} /></button>
         </div>
         {children}
       </section>
@@ -774,35 +776,36 @@ export default function PropertyApp() {
 
   return (
     <div className="luxury-site min-h-screen">
+      <PwaInstallPrompt />
       {showDemoNotice && (
-        <p role="note" className="bg-[#30243a] px-5 py-2 text-center text-[11px] font-semibold leading-5 text-white/90">
+        <p role="note" className="bg-[#681F32] px-5 py-2 text-center text-[11px] font-semibold leading-5 text-white/90">
           Versión de demostración: las cuentas y avisos se eliminan automáticamente a los {demoRetentionDays} días. Evitá cargar datos personales reales.
         </p>
       )}
-      <header className="luxury-header sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
+      <header className="luxury-header sticky top-0 z-30 border-b border-[#E4D6BA] bg-[#fbfaf8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
           <a href="#inicio" className="flex items-center gap-2.5 text-[#292330] no-underline">
-            <Image src="/viventa-emblem.png" alt="" width={56} height={32} unoptimized className="h-8 w-14 object-contain" />
-            <span className="text-[22px] font-bold tracking-[-.8px]">viventa</span>
+            <Image src="/altora-mark.svg" alt="" width={56} height={32} unoptimized className="h-9 w-12 object-contain" />
+            <span className="text-[21px] font-extrabold tracking-[.22em]">ALTORA</span>
           </a>
           <nav aria-label="Navegación principal" className="hidden items-center gap-7 text-[13px] font-semibold text-[#716a75] md:flex">
-            <a href="#propiedades" className="transition-colors hover:text-[#684a7c]">Propiedades</a>
-            <a href="#experiencia" className="transition-colors hover:text-[#684a7c]">Cómo funciona</a>
-            <a href="#publicar" className="transition-colors hover:text-[#684a7c]">Publicar</a>
-            <a href="/licencias" className="transition-colors hover:text-[#684a7c]">Licencias</a>
+            <a href="#propiedades" className="transition-colors hover:text-[#8B642A]">Propiedades</a>
+            <a href="#experiencia" className="transition-colors hover:text-[#8B642A]">Cómo funciona</a>
+            <a href="#publicar" className="transition-colors hover:text-[#8B642A]">Publicar</a>
+            <a href="/licencias" className="transition-colors hover:text-[#8B642A]">Licencias</a>
           </nav>
           <div className="flex items-center gap-2">
             <span className={`hidden rounded-full px-3 py-1.5 text-[10px] font-bold sm:inline-flex ${isSupabaseConfigured ? "bg-[#eaf4ed] text-[#427052]" : "bg-[#f4eee5] text-[#846542]"}`}>
               {isSupabaseConfigured ? "● Conectado" : "● Modo muestra"}
             </span>
             {profile ? (
-              <button type="button" onClick={() => { setFormError(""); setAccountOpen(true); }} className="inline-flex items-center gap-2 rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">
+              <button type="button" onClick={() => { setFormError(""); setAccountOpen(true); }} className="inline-flex items-center gap-2 rounded-full bg-[#8B642A] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#6C4D22]">
                 <Icon name="user" size={15} /> Mi cuenta
               </button>
             ) : (
               <>
-                <button type="button" onClick={() => showAuth("login")} className="hidden rounded-full px-4 py-2.5 text-[12px] font-bold text-[#684a7c] hover:bg-[#f1ecf7] sm:inline-flex">Ingresar</button>
-                <button type="button" onClick={() => showAuth("signup")} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">Crear cuenta <span className="hidden sm:inline">gratis</span></button>
+                <button type="button" onClick={() => showAuth("login")} className="hidden rounded-full px-4 py-2.5 text-[12px] font-bold text-[#8B642A] hover:bg-[#F4F0E6] sm:inline-flex">Ingresar</button>
+                <button type="button" onClick={() => showAuth("signup")} className="rounded-full bg-[#8B642A] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#6C4D22]">Crear cuenta <span className="hidden sm:inline">gratis</span></button>
               </>
             )}
           </div>
@@ -815,7 +818,7 @@ export default function PropertyApp() {
           <div className="mx-auto grid min-h-[500px] max-w-[1240px] items-center gap-9 px-5 pb-24 pt-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pb-28 lg:pt-32">
             <div className="relative z-10 max-w-[640px]">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A441]/50 bg-[#061A35]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[1.8px] text-[#F5F7FA]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> Descubrí otra perspectiva
+                <span className="h-1.5 w-1.5 rounded-full bg-[#681F32]" /> Descubrí otra perspectiva
               </span>
               <h1 className="mt-6 max-w-[690px] text-[45px] font-bold leading-[1.03] tracking-[-2px] text-white sm:text-[62px] lg:text-[72px]">
                 Encontrá el espacio
@@ -851,7 +854,7 @@ export default function PropertyApp() {
                     type="button"
                     onClick={() => setActiveFilter(operation.id as typeof activeFilter)}
                     aria-pressed={activeFilter === operation.id}
-                    className={`rounded-lg px-4 py-2 text-[12px] font-bold transition-colors ${activeFilter === operation.id ? "bg-[#684a7c] text-white shadow-sm" : "text-[#716a75] hover:text-[#684a7c]"}`}
+                    className={`rounded-lg px-4 py-2 text-[12px] font-bold transition-colors ${activeFilter === operation.id ? "bg-[#8B642A] text-white shadow-sm" : "text-[#716a75] hover:text-[#8B642A]"}`}
                   >
                     {operation.label}
                   </button>
@@ -862,7 +865,7 @@ export default function PropertyApp() {
             <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.95fr)_minmax(0,.7fr)_minmax(0,.7fr)_minmax(0,1fr)_auto] lg:items-end">
               <label className="form-label min-w-0">
                 Barrio o zona
-                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#e8e1e9] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
+                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#E4D6BA] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#C9AB6E]">
                   <Icon name="pin" size={17} />
                   <input aria-label="Barrio o zona" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Tres Cerritos" className="w-full border-0 bg-transparent text-[13px] font-medium text-[#292330] outline-none placeholder:text-[#a79dac]" />
                 </span>
@@ -895,7 +898,7 @@ export default function PropertyApp() {
               <label className="form-label min-w-0">Precio máximo
                 <input type="number" min="0" step="1000" value={maxPriceFilter} onChange={(event) => setMaxPriceFilter(event.target.value)} placeholder="Sin límite" className="form-input" />
               </label>
-              <button type="submit" className="flex h-[48px] items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#563a69]">
+              <button type="submit" className="flex h-[48px] items-center justify-center gap-2 rounded-xl bg-[#8B642A] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#6C4D22]">
                 <Icon name="search" size={17} /> Buscar
               </button>
             </div>
@@ -903,7 +906,7 @@ export default function PropertyApp() {
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-[10px] font-bold uppercase tracking-[.8px] text-[#93899a]">Zonas buscadas</span>
               {["Centro", "Tres Cerritos", "Grand Bourg", "Zona norte"].map((area) => (
-                <button key={area} type="button" onClick={() => setQuery(area)} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-colors ${query === area ? "border-[#cbb5d8] bg-[#f5f0f7] text-[#684a7c]" : "border-[#eee9f2] text-[#756d79] hover:border-[#cbb5d8]"}`}>
+                <button key={area} type="button" onClick={() => setQuery(area)} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-colors ${query === area ? "border-[#C9AB6E] bg-[#F4F0E6] text-[#8B642A]" : "border-[#E4D6BA] text-[#756d79] hover:border-[#C9AB6E]"}`}>
                   {area}
                 </button>
               ))}
@@ -920,13 +923,13 @@ export default function PropertyApp() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {hasActiveFilters && (
-                <button type="button" onClick={clearFilters} className="rounded-full border border-[#e7deeb] px-3.5 py-2 text-[11px] font-bold text-[#684a7c] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
+                <button type="button" onClick={clearFilters} className="rounded-full border border-[#E4D6BA] px-3.5 py-2 text-[11px] font-bold text-[#8B642A] transition-colors hover:bg-[#F4F0E6]">Limpiar filtros</button>
               )}
-              <span className="property-count rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
+              <span className="property-count rounded-full bg-[#F4F0E6] px-3.5 py-2 text-[11px] font-bold text-[#8B642A]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
             </div>
           </div>
 
-          <div className="mt-7 flex items-end gap-3 border-b border-[#eee9f2]">
+          <div className="mt-7 flex items-end gap-3 border-b border-[#E4D6BA]">
             <div role="group" aria-label="Categorías de propiedades" className="scroll-row flex min-w-0 flex-1 gap-1 overflow-x-auto">
               {propertyCategories.map((category) => {
                 const active = propertyTypeFilter === category.id;
@@ -936,7 +939,7 @@ export default function PropertyApp() {
                     type="button"
                     onClick={() => setPropertyTypeFilter(category.id)}
                     aria-pressed={active}
-                    className={`-mb-px flex shrink-0 flex-col items-center gap-1.5 border-b-2 px-4 pb-3 pt-1 text-[11px] font-bold transition-colors ${active ? "border-[#684a7c] text-[#684a7c]" : "border-transparent text-[#887b8d] hover:text-[#684a7c]"}`}
+                    className={`-mb-px flex shrink-0 flex-col items-center gap-1.5 border-b-2 px-4 pb-3 pt-1 text-[11px] font-bold transition-colors ${active ? "border-[#8B642A] text-[#8B642A]" : "border-transparent text-[#887b8d] hover:text-[#8B642A]"}`}
                   >
                     <Icon name={category.icon} size={22} />
                     {category.label}
@@ -948,7 +951,7 @@ export default function PropertyApp() {
               type="button"
               onClick={() => setFavoritesOnly((value) => !value)}
               aria-pressed={favoritesOnly}
-              className={`mb-3 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors ${favoritesOnly ? "border-[#684a7c] bg-[#684a7c] text-white" : "border-[#e7deeb] text-[#684a7c] hover:bg-[#f8f5f9]"}`}
+              className={`mb-3 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors ${favoritesOnly ? "border-[#8B642A] bg-[#8B642A] text-white" : "border-[#E4D6BA] text-[#8B642A] hover:bg-[#F4F0E6]"}`}
             >
               <Icon name="heart" size={14} filled={favoritesOnly} /> Favoritos{favoriteCount > 0 && <span aria-label={`${favoriteCount} guardados`}>({favoriteCount})</span>}
             </button>
@@ -977,18 +980,18 @@ export default function PropertyApp() {
               ))}
             </div>
           ) : (
-            <div className="luxury-empty-state mt-8 rounded-[22px] border border-dashed border-[#d9cddd] bg-white px-6 py-14 text-center">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#f1ecf7] text-[#684a7c]"><Icon name="home" size={21} /></span>
+            <div className="luxury-empty-state mt-8 rounded-[22px] border border-dashed border-[#C8B58F] bg-white px-6 py-14 text-center">
+              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#F4F0E6] text-[#8B642A]"><Icon name="home" size={21} /></span>
               <h3 className="mt-4 text-[17px] font-bold">{favoritesOnly ? "Todavía no guardaste favoritos" : "Todavía no hay propiedades para mostrar"}</h3>
               <p className="mt-2 text-[13px] text-[#756d79]">{favoritesOnly ? "Tocá el corazón de una propiedad para guardarla y encontrarla acá." : "Probá con otro filtro o volvé más tarde para ver nuevos avisos."}</p>
-              {hasActiveFilters && <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[#684a7c] px-5 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">Limpiar filtros</button>}
+              {hasActiveFilters && <button type="button" onClick={clearFilters} className="mt-5 rounded-full bg-[#8B642A] px-5 py-2.5 text-[12px] font-bold text-white hover:bg-[#6C4D22]">Limpiar filtros</button>}
             </div>
           )}
 
           {!isSupabaseConfigured && <p className="mt-5 text-center text-[11px] leading-5 text-[#8b838d]">Vista de presentación con propiedades y puntuaciones ilustrativas. Configurá Supabase para habilitar cuentas, publicaciones y reseñas reales.</p>}
         </section>
 
-        <section id="experiencia" className="luxury-experience border-y border-[#eee9f2] bg-white">
+        <section id="experiencia" className="luxury-experience border-y border-[#E4D6BA] bg-white">
           <div className="mx-auto max-w-[1240px] px-5 py-14 lg:px-8 lg:py-16">
             <div className="mx-auto max-w-2xl text-center">
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#D9A441]">Una experiencia completa</p>
@@ -1001,8 +1004,8 @@ export default function PropertyApp() {
                 { title: "Llegá fácilmente", text: "Revisá la dirección y abrí el mapa para ubicar la propiedad en la ciudad." },
                 { title: "Conocé a las personas", text: "Contactá al anunciante y consultá las valoraciones de la comunidad." },
               ].map((item, index) => (
-                <article key={item.title} className="rounded-[18px] border border-[#eee9f2] bg-[#fbfaf8] p-5">
-                  <span className="experience-number grid h-9 w-9 place-items-center rounded-xl bg-[#f1ecf7] text-[12px] font-extrabold text-[#684a7c]">0{index + 1}</span>
+                <article key={item.title} className="rounded-[18px] border border-[#E4D6BA] bg-[#fbfaf8] p-5">
+                  <span className="experience-number grid h-9 w-9 place-items-center rounded-xl bg-[#F4F0E6] text-[12px] font-extrabold text-[#8B642A]">0{index + 1}</span>
                   <h3 className="mt-4 text-[16px] font-bold">{item.title}</h3>
                   <p className="mt-2 text-[12px] leading-5 text-[#756d79]">{item.text}</p>
                 </article>
@@ -1011,8 +1014,10 @@ export default function PropertyApp() {
           </div>
         </section>
 
+        <ScrollStory />
+
         <section id="publicar" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-14 lg:px-8 lg:py-16">
-          <div className="luxury-publish flex flex-col gap-6 rounded-[24px] bg-[#30243a] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
+          <div className="luxury-publish flex flex-col gap-6 rounded-[24px] bg-[#681F32] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-[650px]">
               <p className="publish-eyebrow mb-2 text-[11px] font-bold uppercase tracking-[1.6px] text-[#d2bde0]">¿Tenés una propiedad?</p>
               <h2 className="text-[27px] font-bold leading-tight tracking-[-.8px] sm:text-[32px]">Publicala y conectá con tu próximo cliente.</h2>
@@ -1022,18 +1027,18 @@ export default function PropertyApp() {
               if (!profile) showAuth("signup");
               else if (profile.role === "owner") { setFormError(""); setListingOpen(true); }
               else setError("La publicación está disponible para cuentas de propietario.");
-            }} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#f1ecf7]">
+            }} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-[13px] font-bold text-[#8B642A] transition-colors hover:bg-[#F4F0E6]">
               Publicar propiedad <Icon name="arrow" size={16} />
             </button>
           </div>
         </section>
       </main>
 
-      <footer className="luxury-footer bg-[#211b29] text-white">
+      <footer className="luxury-footer bg-[#041328] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="#inicio" className="flex w-fit items-center gap-2.5 text-white no-underline">
-            <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-7 w-12 object-contain" />
-            <span className="text-[18px] font-bold tracking-[-.6px]">viventa</span>
+            <Image src="/altora-mark.svg" alt="" width={48} height={28} unoptimized className="h-8 w-11 object-contain" />
+            <span className="text-[18px] font-extrabold tracking-[.2em]">ALTORA</span>
           </a>
           <div className="max-w-[610px] text-[11px] leading-5 text-white/55">
             <p>Cada anunciante es responsable por la información, disponibilidad y condiciones de su publicación. Las reseñas reflejan experiencias de usuarios.</p>
@@ -1048,15 +1053,15 @@ export default function PropertyApp() {
       </footer>
 
       {authOpen && (
-        <Modal title={authMode === "signup" ? "Creá tu cuenta" : "Ingresá a Viventa"} onClose={() => setAuthOpen(false)}>
+        <Modal title={authMode === "signup" ? "Creá tu cuenta" : "Ingresá a ALTORA"} onClose={() => setAuthOpen(false)}>
           <p className="mb-5 text-[13px] leading-5 text-[#756d79]">{authMode === "signup" ? "Elegí tu perfil para empezar a publicar o encontrar tu próximo hogar." : "Ingresá con el correo y la contraseña de tu cuenta."}</p>
           {showDemoNotice && authMode === "signup" && (
-            <p className="mb-4 rounded-xl border border-[#eadfce] bg-[#faf5ed] px-4 py-3 text-[12px] leading-5 text-[#725b3c]">
+            <p className="mb-4 rounded-xl border border-[#eadfce] bg-[#F6F0E3] px-4 py-3 text-[12px] leading-5 text-[#725b3c]">
               <strong>Cuenta de demostración.</strong> Se elimina automáticamente a los {demoRetentionDays} días, junto con tus avisos, consultas y reseñas. Evitá cargar datos personales reales.
             </p>
           )}
           {!isSupabaseConfigured ? (
-            <div className="rounded-xl border border-[#eadfce] bg-[#faf5ed] p-4 text-[13px] leading-5 text-[#725b3c]">
+            <div className="rounded-xl border border-[#eadfce] bg-[#F6F0E3] p-4 text-[13px] leading-5 text-[#725b3c]">
               <strong>Las cuentas reales se activan al conectar Supabase.</strong>
               <p className="mt-1">La guía de configuración está en el README. No guardamos contraseñas en este modo de muestra.</p>
             </div>
@@ -1065,7 +1070,7 @@ export default function PropertyApp() {
               {authMode === "signup" && (
                 <>
                   <label className="form-label">Nombre y apellido<input required name="fullName" autoComplete="name" minLength={2} className="form-input" placeholder="Tu nombre" /></label>
-                  <label className="form-label">Quiero usar Viventa como
+                  <label className="form-label">Quiero usar ALTORA como
                     <select required name="role" className="form-input">
                       <option value="client">Cliente (comprador o inquilino)</option>
                       <option value="owner">Propietario o vendedor (publica propiedades)</option>
@@ -1078,12 +1083,12 @@ export default function PropertyApp() {
               <label className="form-label">Correo electrónico<input required name="email" type="email" autoComplete="email" className="form-input" placeholder="vos@correo.com" /></label>
               <label className="form-label">Contraseña<input required name="password" type="password" autoComplete={authMode === "login" ? "current-password" : "new-password"} minLength={8} className="form-input" placeholder="Mínimo 8 caracteres" /></label>
               {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
-              <button type="submit" className="w-full rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">{authMode === "signup" ? "Crear cuenta" : "Ingresar"}</button>
+              <button type="submit" className="w-full rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">{authMode === "signup" ? "Crear cuenta" : "Ingresar"}</button>
             </form>
           )}
           <p className="mt-5 text-center text-[12px] text-[#756d79]">
             {authMode === "signup" ? "¿Ya tenés cuenta?" : "¿Todavía no tenés cuenta?"}{" "}
-            <button type="button" onClick={() => setAuthMode(authMode === "signup" ? "login" : "signup")} className="font-bold text-[#684a7c] underline underline-offset-2">{authMode === "signup" ? "Ingresá" : "Registrate"}</button>
+            <button type="button" onClick={() => setAuthMode(authMode === "signup" ? "login" : "signup")} className="font-bold text-[#8B642A] underline underline-offset-2">{authMode === "signup" ? "Ingresá" : "Registrate"}</button>
           </p>
         </Modal>
       )}
@@ -1093,18 +1098,18 @@ export default function PropertyApp() {
           <div className="grid gap-6 md:grid-cols-[1.05fr_.95fr]">
             <div>
               <div role="img" aria-label={`Fotografía de ${selectedProperty.title}`} className="property-photo h-[230px] rounded-2xl" style={{ backgroundImage: `url("${safeHttpsUrl(selectedProperty.image_url) ?? (selectedProperty.demo ? selectedProperty.image_url : "")}")` }} />
-              <div className="mt-4 rounded-2xl border border-[#eee9f2] bg-[#fbfaf8] p-4">
+              <div className="mt-4 rounded-2xl border border-[#E4D6BA] bg-[#fbfaf8] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div><p className="text-[11px] font-bold uppercase tracking-[1px] text-[#927ba1]">Plano de planta</p><p className="mt-1 text-[12px] text-[#756d79]">Distribución ilustrativa de los ambientes</p></div>
                   {selectedProperty.model_3d_url && safeHttpsUrl(selectedProperty.model_3d_url) && (
-                    <a href={safeHttpsUrl(selectedProperty.model_3d_url) ?? "#"} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#684a7c] px-3 py-2 text-[11px] font-bold text-white no-underline">Abrir recorrido 3D ↗</a>
+                    <a href={safeHttpsUrl(selectedProperty.model_3d_url) ?? "#"} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#8B642A] px-3 py-2 text-[11px] font-bold text-white no-underline">Abrir recorrido 3D ↗</a>
                   )}
                 </div>
                 {selectedProperty.floor_plan_url && (
                   <div role="img" aria-label="Plano de la propiedad" className="mt-3 h-[200px] rounded-xl bg-white bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url("${selectedProperty.demo && selectedProperty.floor_plan_url.startsWith("/") ? selectedProperty.floor_plan_url : safeHttpsUrl(selectedProperty.floor_plan_url) ?? ""}")` }} />
                 )}
               </div>
-              <div className="mt-4 rounded-2xl border border-[#eee9f2] p-4">
+              <div className="mt-4 rounded-2xl border border-[#E4D6BA] p-4">
                 <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#927ba1]">Ubicación</p>
                 <p className="mt-1 text-[13px] font-semibold">{selectedProperty.address}, {selectedProperty.neighborhood}</p>
                 <div className="map-preview mt-3 overflow-hidden rounded-xl">
@@ -1116,26 +1121,26 @@ export default function PropertyApp() {
                     referrerPolicy="no-referrer"
                   />
                 </div>
-                <a href={`https://www.google.com/maps/search/?api=1&query=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-[#684a7c]">Abrir indicaciones <Icon name="arrow" size={14} /></a>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${selectedProperty.latitude},${selectedProperty.longitude}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-[#8B642A]">Abrir indicaciones <Icon name="arrow" size={14} /></a>
               </div>
             </div>
             <div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#f1ecf7] px-3 py-1.5 text-[10px] font-bold text-[#684a7c]">{selectedProperty.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}</span>
+                <span className="rounded-full bg-[#F4F0E6] px-3 py-1.5 text-[10px] font-bold text-[#8B642A]">{selectedProperty.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}</span>
                 {selectedProperty.demo && <span className="rounded-full bg-[#f4eee5] px-3 py-1.5 text-[10px] font-bold text-[#846542]">AVISO DE MUESTRA</span>}
               </div>
-              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#684a7c]">{formatPrice(selectedProperty.price, selectedProperty.currency)}{selectedProperty.operation === "rent" && <span className="ml-1 text-[13px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#8B642A]">{formatPrice(selectedProperty.price, selectedProperty.currency)}{selectedProperty.operation === "rent" && <span className="ml-1 text-[13px] font-semibold text-[#887b8d]">/ mes</span>}</p>
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f8f6f8] p-3 text-center text-[11px] font-semibold text-[#6e6572]">
                 <span><Icon name="bed" size={16} /><br />{selectedProperty.bedrooms} dorm.</span>
                 <span><Icon name="bath" size={16} /><br />{selectedProperty.bathrooms} baños</span>
                 <span><Icon name="area" size={16} /><br />{selectedProperty.area} m²</span>
               </div>
               <p className="mt-4 text-[13px] leading-6 text-[#756d79]">{selectedProperty.description}</p>
-              <div className="mt-5 rounded-2xl border border-[#eee9f2] p-4">
+              <div className="mt-5 rounded-2xl border border-[#E4D6BA] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div><p className="text-[10px] font-bold uppercase tracking-[1px] text-[#927ba1]">Anunciante</p><p className="mt-1 text-[14px] font-bold">{selectedProperty.owner.full_name}</p></div>
                   <div className="text-right">
-                    <p className="flex items-center justify-end gap-1 text-[13px] font-extrabold text-[#684a7c]"><Icon name="star" size={14} /> {selectedProperty.reviewCount ? selectedProperty.rating.toFixed(1) : "Nuevo"}</p>
+                    <p className="flex items-center justify-end gap-1 text-[13px] font-extrabold text-[#8B642A]"><Icon name="star" size={14} /> {selectedProperty.reviewCount ? selectedProperty.rating.toFixed(1) : "Nuevo"}</p>
                     <p className="mt-1 text-[10px] text-[#887b8d]">{selectedProperty.reviewCount} reseñas</p>
                   </div>
                 </div>
@@ -1146,13 +1151,13 @@ export default function PropertyApp() {
                   <a href={`https://wa.me/${selectedProperty.owner.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#287653] px-4 py-3 text-[13px] font-bold text-white no-underline hover:bg-[#1e6545]">Consultar por WhatsApp</a>
                 )}
                 {selectedProperty.owner.public_email && (
-                  <a href={`mailto:${selectedProperty.owner.public_email}?subject=${encodeURIComponent(`Consulta: ${selectedProperty.title}`)}`} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#e7deeb] px-4 py-3 text-[13px] font-bold text-[#684a7c] no-underline hover:bg-[#f8f5f9]">Escribir al anunciante</a>
+                  <a href={`mailto:${selectedProperty.owner.public_email}?subject=${encodeURIComponent(`Consulta: ${selectedProperty.title}`)}`} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E4D6BA] px-4 py-3 text-[13px] font-bold text-[#8B642A] no-underline hover:bg-[#F4F0E6]">Escribir al anunciante</a>
                 )}
                 {!selectedProperty.demo && profile?.role === "client" && (
-                  <button type="button" onClick={() => { setFormError(""); setInquiryProperty(selectedProperty); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Enviar una consulta</button>
+                  <button type="button" onClick={() => { setFormError(""); setInquiryProperty(selectedProperty); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">Enviar una consulta</button>
                 )}
-                {!profile && <button type="button" onClick={() => showAuth("signup")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Creá una cuenta para consultar</button>}
-                {selectedProperty.demo && <p className="rounded-lg bg-[#faf5ed] px-3 py-2 text-center text-[10px] text-[#846542]">Contacto y reseñas ilustrativos de una publicación de muestra.</p>}
+                {!profile && <button type="button" onClick={() => showAuth("signup")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">Creá una cuenta para consultar</button>}
+                {selectedProperty.demo && <p className="rounded-lg bg-[#F6F0E3] px-3 py-2 text-center text-[10px] text-[#846542]">Contacto y reseñas ilustrativos de una publicación de muestra.</p>}
               </div>
             </div>
           </div>
@@ -1162,13 +1167,13 @@ export default function PropertyApp() {
       {inquiryProperty && (
         <Modal title="Enviar consulta" onClose={() => setInquiryProperty(null)}>
           {!profile ? (
-            <div className="rounded-xl bg-[#f8f5f9] p-4 text-[13px] leading-5 text-[#756d79]">Iniciá sesión como cliente para dejar una consulta y contactar al anunciante.</div>
+            <div className="rounded-xl bg-[#F4F0E6] p-4 text-[13px] leading-5 text-[#756d79]">Iniciá sesión como cliente para dejar una consulta y contactar al anunciante.</div>
           ) : (
             <form onSubmit={handleInquiry} className="space-y-3">
               <p className="text-[13px] leading-5 text-[#756d79]">Tu mensaje se compartirá con <strong>{inquiryProperty.owner.full_name}</strong> sobre “{inquiryProperty.title}”.</p>
               <label className="form-label">Mensaje<textarea required name="message" minLength={5} maxLength={2000} rows={4} className="form-input resize-y" placeholder="Hola, me interesa conocer más sobre esta propiedad…" /></label>
               {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
-              <button type="submit" className="w-full rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69]">Enviar consulta</button>
+              <button type="submit" className="w-full rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">Enviar consulta</button>
             </form>
           )}
         </Modal>
@@ -1194,23 +1199,23 @@ export default function PropertyApp() {
             <label className="form-label sm:col-span-2">URL HTTPS del plano 2D (opcional)<input name="planUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             <label className="form-label sm:col-span-2">URL HTTPS del recorrido 3D (opcional)<input name="modelUrl" type="url" pattern="https://.*" className="form-input" placeholder="https://..." /></label>
             {formError && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{formError}</p>}
-            <button type="submit" className="rounded-xl bg-[#684a7c] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#563a69] sm:col-span-2">Publicar propiedad</button>
+            <button type="submit" className="rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22] sm:col-span-2">Publicar propiedad</button>
           </form>
         </Modal>
       )}
 
       {accountOpen && profile && (
         <Modal title="Mi cuenta" onClose={() => setAccountOpen(false)} wide>
-          <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#f8f5f9] p-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#F4F0E6] p-4 sm:flex-row sm:items-center">
             <div><p className="text-[16px] font-bold">{profile.full_name}</p><p className="mt-1 text-[12px] text-[#756d79]">{profile.role === "owner" ? "Propietario o vendedor" : "Cliente (comprador o inquilino)"}</p></div>
-            {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setFormError(""); setListingOpen(true); }} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
+            {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setFormError(""); setListingOpen(true); }} className="rounded-full bg-[#8B642A] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
           </div>
           <h3 className="mt-6 text-[16px] font-bold">Consultas y puntuaciones</h3>
           <p className="mt-1 text-[12px] leading-5 text-[#756d79]">Las dos partes pueden dejar una reseña después de iniciar una conversación sobre una propiedad.</p>
           {inquiries.length ? (
             <div className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
               {inquiries.map((item) => (
-                <article key={item.inquiry.id} className="rounded-xl border border-[#eee9f2] p-4">
+                <article key={item.inquiry.id} className="rounded-xl border border-[#E4D6BA] p-4">
                   <p className="text-[12px] font-semibold text-[#756d79]">{profile.role === "owner" ? "Consulta recibida" : "Tu consulta"} · {item.listing.title}</p>
                   <p className="mt-1 text-[13px] font-bold">Valorar a {item.target.full_name}</p>
                   <p className="mt-2 rounded-lg bg-[#fbfaf8] px-3 py-2 text-[12px] leading-5 text-[#756d79]">{item.inquiry.message}</p>
@@ -1222,15 +1227,15 @@ export default function PropertyApp() {
                         </select>
                       </label>
                       <label className="form-label">Tu experiencia<textarea required name="comment" minLength={5} maxLength={1000} rows={2} className="form-input resize-y" placeholder="Contá brevemente cómo fue la experiencia" /></label>
-                      <button type="submit" className="rounded-lg bg-[#684a7c] px-4 py-2 text-[11px] font-bold text-white hover:bg-[#563a69]">Enviar reseña</button>
+                      <button type="submit" className="rounded-lg bg-[#8B642A] px-4 py-2 text-[11px] font-bold text-white hover:bg-[#6C4D22]">Enviar reseña</button>
                     </form>
                   )}
                 </article>
               ))}
             </div>
-          ) : <p className="mt-4 rounded-xl border border-dashed border-[#d9cddd] p-5 text-center text-[12px] text-[#756d79]">Todavía no hay consultas vinculadas a tu cuenta.</p>}
+          ) : <p className="mt-4 rounded-xl border border-dashed border-[#C8B58F] p-5 text-center text-[12px] text-[#756d79]">Todavía no hay consultas vinculadas a tu cuenta.</p>}
           {formError && <p role="alert" className="mt-4 rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
-          <button type="button" onClick={() => void handleSignOut()} className="mt-5 rounded-lg border border-[#e8e1e9] px-4 py-2.5 text-[12px] font-bold text-[#684a7c] hover:bg-[#f8f5f9]">Cerrar sesión</button>
+          <button type="button" onClick={() => void handleSignOut()} className="mt-5 rounded-lg border border-[#E4D6BA] px-4 py-2.5 text-[12px] font-bold text-[#8B642A] hover:bg-[#F4F0E6]">Cerrar sesión</button>
         </Modal>
       )}
     </div>
