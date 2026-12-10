@@ -431,3 +431,21 @@ summary::-webkit-details-marker {
 .form-input:focus { border-color: #D8B978; outline-color: rgb(216 185 120 / 32%); }
 ::selection { background: #D8B978; color: #170B10; }
 :focus-visible { outline-color: #D8B978; }
+
+
+/* ALTORA — imagen hero panorámica a todo el ancho */
+.luxury-hero { width: 100%; min-height: 520px; }
+.luxury-hero .hero-image {
+  inset: 0;
+  width: 100%;
+  opacity: .94;
+  background-position: center center, center bottom, center 42%;
+  background-size: cover, cover, cover;
+}
+@media (max-width: 640px) {
+  .luxury-hero { min-height: 590px; }
+  .luxury-hero .hero-image {
+    background-position: center center, center bottom, 58% center;
+    background-size: cover, cover, cover;
+  }
+}
