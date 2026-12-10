@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #F5F7FA;
-  --foreground: #061A35;
-  --midnight: #061A35;
-  --cloud: #F5F7FA;
-  --gold: #D9A441;
+  --background: #F4EBDD;
+  --foreground: #4A1425;
+  --midnight: #4A1425;
+  --cloud: #F4EBDD;
+  --gold: #D8B978;
 }
 
 @theme inline {
@@ -39,19 +39,19 @@ a {
 }
 
 ::selection {
-  background: #D9A441;
-  color: #061A35;
+  background: #D8B978;
+  color: #4A1425;
 }
 
 :focus-visible {
-  outline: 2px solid #D9A441;
+  outline: 2px solid #D8B978;
   outline-offset: 3px;
 }
 
 .hero-image {
   background-image:
-    linear-gradient(90deg, #061A35 0%, rgb(6 26 53 / 90%) 34%, rgb(6 26 53 / 48%) 61%, rgb(6 26 53 / 8%) 100%),
-    linear-gradient(0deg, #061A35 0%, transparent 34%),
+    linear-gradient(90deg, #4A1425 0%, rgb(6 26 53 / 90%) 34%, rgb(6 26 53 / 48%) 61%, rgb(6 26 53 / 8%) 100%),
+    linear-gradient(0deg, #4A1425 0%, transparent 34%),
     url("/san-francisco-salta-night.jpg");
   background-position: center, center, right 38%;
   background-repeat: no-repeat;
@@ -59,22 +59,22 @@ a {
 }
 
 .property-photo {
-  background-color: #102947;
+  background-color: #2D101B;
   background-position: center;
   background-size: cover;
 }
 
 .luxury-site {
   min-height: 100vh;
-  background: #061A35;
-  color: #F5F7FA;
+  background: #4A1425;
+  color: #F4EBDD;
 }
 
 .luxury-header {
   margin-bottom: -72px;
   border-color: rgb(245 247 250 / 14%);
   background: linear-gradient(180deg, rgb(6 26 53 / 94%), rgb(6 26 53 / 72%));
-  color: #F5F7FA;
+  color: #F4EBDD;
   backdrop-filter: blur(12px);
 }
 
@@ -83,26 +83,26 @@ a {
 }
 
 .luxury-header nav a:hover {
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-header > div > a {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-header button {
   border: 1px solid rgb(245 247 250 / 24%);
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-header button:last-child {
-  border-color: #D9A441;
-  background: #D9A441;
-  color: #061A35;
+  border-color: #D8B978;
+  background: #D8B978;
+  color: #4A1425;
 }
 
 .luxury-hero {
-  background: #061A35;
+  background: #4A1425;
 }
 
 .luxury-hero .hero-image {
@@ -125,7 +125,7 @@ a {
 .luxury-search-panel {
   border-color: rgb(217 164 65 / 48%);
   background: rgb(6 26 53 / 91%);
-  color: #F5F7FA;
+  color: #F4EBDD;
   box-shadow: 0 22px 70px rgb(0 0 0 / 35%);
   backdrop-filter: blur(18px);
 }
@@ -148,12 +148,12 @@ a {
 .luxury-search-panel input[type="number"] {
   border-color: rgb(245 247 250 / 22%);
   background-color: rgb(245 247 250 / 7%);
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-search-panel select option {
-  background: #061A35;
-  color: #F5F7FA;
+  background: #4A1425;
+  color: #F4EBDD;
 }
 
 .luxury-search-panel input::placeholder {
@@ -162,11 +162,11 @@ a {
 
 .luxury-search-panel [aria-label="Barrio o zona"] {
   border-color: rgb(245 247 250 / 22%);
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-search-panel [aria-label="Barrio o zona"] input {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-search-panel [aria-label="Operación"] {
@@ -175,8 +175,8 @@ a {
 
 .luxury-search-panel button[aria-pressed="true"],
 .luxury-search-panel button[type="submit"] {
-  background: #D9A441;
-  color: #061A35;
+  background: #D8B978;
+  color: #4A1425;
 }
 
 .luxury-search-panel button[aria-pressed="false"] {
@@ -185,22 +185,22 @@ a {
 
 .luxury-search-panel button:not([type="submit"]):not([aria-pressed]) {
   border-color: rgb(217 164 65 / 38%);
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-listings {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-listings h2,
 .luxury-listings h3 {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-listings .listing-eyebrow,
 .luxury-listings .property-count {
   background: rgb(217 164 65 / 14%);
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-listings > div:first-child p:last-child {
@@ -212,8 +212,8 @@ a {
 }
 
 .luxury-listings [role="group"] button[aria-pressed="true"] {
-  border-color: #D9A441;
-  color: #D9A441;
+  border-color: #D8B978;
+  color: #D8B978;
 }
 
 .luxury-listings [role="group"] button[aria-pressed="false"] {
@@ -221,23 +221,23 @@ a {
 }
 
 .luxury-listings [role="group"] button[aria-pressed="false"]:hover {
-  color: #F1C66E;
+  color: #E8D4A8;
 }
 
 .luxury-listings > div:first-child > div > button,
 .luxury-listings > div:first-child > div > span {
   border-color: rgb(217 164 65 / 42%);
   background: rgb(217 164 65 / 10%);
-  color: #F1C66E;
+  color: #E8D4A8;
 }
 
 .luxury-listings .property-card > div:first-child > button[aria-pressed] {
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-listings .luxury-empty-state {
   border-color: rgb(217 164 65 / 36%);
-  background: #0B2340;
+  background: #35101D;
 }
 
 .luxury-listings .luxury-empty-state p {
@@ -246,25 +246,25 @@ a {
 
 .luxury-listings .luxury-empty-state > span {
   background: rgb(217 164 65 / 14%);
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-listings .animate-pulse > div {
-  background-color: #102947;
+  background-color: #2D101B;
 }
 
 .luxury-listings .property-card {
   border-color: rgb(217 164 65 / 30%);
-  background: #0B2340;
+  background: #35101D;
 }
 
 .luxury-listings .property-card h3 {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-listings .property-card .property-price,
 .luxury-listings .property-card .property-rating {
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-listings .property-card .property-details {
@@ -274,7 +274,7 @@ a {
 
 .luxury-listings .property-card .property-action {
   background: rgb(217 164 65 / 14%);
-  color: #F1C66E;
+  color: #E8D4A8;
 }
 
 .luxury-listings .property-card .property-action:hover {
@@ -288,18 +288,18 @@ a {
 
 .luxury-experience {
   border-color: rgb(245 247 250 / 12%);
-  background: #0B2340;
-  color: #F5F7FA;
+  background: #35101D;
+  color: #F4EBDD;
 }
 
 .luxury-experience article {
   border-color: rgb(245 247 250 / 12%);
-  background: #061A35;
+  background: #4A1425;
 }
 
 .luxury-experience .experience-number {
   background: rgb(217 164 65 / 14%);
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-experience p {
@@ -308,26 +308,26 @@ a {
 
 .luxury-experience h2,
 .luxury-experience h3 {
-  color: #F5F7FA;
+  color: #F4EBDD;
 }
 
 .luxury-publish {
   border: 1px solid rgb(217 164 65 / 42%);
-  background: linear-gradient(120deg, #0B2340, #102D4E);
+  background: linear-gradient(120deg, #35101D, #5A1B30);
 }
 
 .luxury-publish .publish-eyebrow {
-  color: #D9A441;
+  color: #D8B978;
 }
 
 .luxury-publish button {
-  background: #D9A441;
-  color: #061A35;
+  background: #D8B978;
+  color: #4A1425;
 }
 
 .luxury-footer {
   border-top: 1px solid rgb(217 164 65 / 30%);
-  background: #041328;
+  background: #170B10;
 }
 
 .scroll-row {
@@ -359,11 +359,11 @@ a {
 .form-input {
   width: 100%;
   min-height: 2.75rem;
-  border: 1px solid #E4D6BA;
+  border: 1px solid #9F233D;
   border-radius: .75rem;
-  background: #fff;
+  background: #F4EBDD;
   padding: .7rem .8rem;
-  color: #292330;
+  color: #4A1425;
   font-size: .8rem;
   font-weight: 500;
 }
@@ -397,3 +397,37 @@ summary::-webkit-details-marker {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* ALTORA — identidad cromática oficial */
+:root {
+  --altora-bordeaux: #4A1425;
+  --altora-black: #170B10;
+  --altora-champagne: #D8B978;
+  --altora-crimson: #9F233D;
+  --altora-ivory: #F4EBDD;
+  --background: var(--altora-bordeaux);
+  --foreground: var(--altora-ivory);
+  --midnight: var(--altora-bordeaux);
+  --cloud: var(--altora-ivory);
+  --gold: var(--altora-champagne);
+}
+.luxury-site { background: var(--altora-bordeaux); color: var(--altora-ivory); }
+.luxury-header { border-color: rgb(159 35 61 / 58%); background: linear-gradient(180deg, rgb(23 11 16 / 96%), rgb(74 20 37 / 88%)); }
+.luxury-hero { background: var(--altora-bordeaux); }
+.hero-image {
+  background-image:
+    linear-gradient(90deg, #4A1425 0%, rgb(74 20 37 / 92%) 34%, rgb(74 20 37 / 52%) 61%, rgb(74 20 37 / 10%) 100%),
+    linear-gradient(0deg, #4A1425 0%, transparent 34%),
+    url("/san-francisco-salta-night.jpg");
+}
+.luxury-search-panel { border-color: rgb(216 185 120 / 52%); background: rgb(23 11 16 / 94%); }
+.luxury-listings .property-card { border-color: rgb(159 35 61 / 68%); background: #35101D; }
+.luxury-experience { border-color: rgb(159 35 61 / 55%); background: #35101D; }
+.luxury-experience article { border-color: rgb(159 35 61 / 45%); background: #170B10; }
+.luxury-publish { border-color: rgb(216 185 120 / 58%); background: linear-gradient(120deg, #35101D, #4A1425); }
+.luxury-footer { border-top-color: rgb(159 35 61 / 65%); background: #170B10; }
+.form-input { border-color: #9F233D; background: #F4EBDD; color: #4A1425; }
+.form-input:focus { border-color: #D8B978; outline-color: rgb(216 185 120 / 32%); }
+::selection { background: #D8B978; color: #170B10; }
+:focus-visible { outline-color: #D8B978; }
