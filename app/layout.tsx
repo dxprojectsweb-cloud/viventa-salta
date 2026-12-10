@@ -11,6 +11,9 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   applicationName: "ALTORA",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { capable: true, title: "ALTORA", statusBarStyle: "black-translucent" },
+  icons: { icon: "/altora-app-icon.svg", apple: "/altora-app-icon.svg" },
   title: "ALTORA | Espacios en otra dimensión",
   description: "Descubrí propiedades en Salta con planos 2D, recorridos 3D, ubicación y contacto directo. ALTORA: espacios en otra dimensión.",
   openGraph: {
