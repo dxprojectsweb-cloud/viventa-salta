@@ -449,3 +449,19 @@ summary::-webkit-details-marker {
     background-size: cover, cover, cover;
   }
 }
+
+
+/* ALTORA — instalación como aplicación web */
+.pwa-install {
+  border-color: rgb(216 185 120 / 58%);
+  background: #170B10;
+  color: #F4EBDD;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 42%);
+  backdrop-filter: blur(18px);
+}
+.pwa-install > span { background: rgb(216 185 120 / 12%); }
+.pwa-install button:first-of-type {
+  background: #D8B978;
+  color: #170B10;
+}
+.pwa-install button:last-of-type { color: #F4EBDD; }
