@@ -7,6 +7,7 @@ import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { toggleFavorite, useFavoriteIds } from "./favorites";
 import PwaInstallPrompt from "./pwa-install";
+import ScrollStory from "./_components/scroll-story";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 type ProfileContact = Database["public"]["Tables"]["profile_contacts"]["Row"];
@@ -1012,6 +1013,8 @@ export default function PropertyApp() {
             </div>
           </div>
         </section>
+
+        <ScrollStory />
 
         <section id="publicar" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-14 lg:px-8 lg:py-16">
           <div className="luxury-publish flex flex-col gap-6 rounded-[24px] bg-[#681F32] p-7 text-white sm:p-10 md:flex-row md:items-center md:justify-between">
