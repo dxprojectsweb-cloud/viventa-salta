@@ -34,11 +34,13 @@ export default function PwaInstallPrompt() {
     window.addEventListener("appinstalled", handleInstalled);
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
+      const registerWorker = () => {
         void navigator.serviceWorker.register("/sw.js").catch(() => {
           // La navegación normal sigue funcionando si el navegador bloquea el service worker.
         });
-      }, { once: true });
+      };
+      if (document.readyState === "complete") registerWorker();
+      else window.addEventListener("load", registerWorker, { once: true });
     }
 
     return () => {
