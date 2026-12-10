@@ -483,3 +483,97 @@ summary::-webkit-details-marker {
   --cloud: var(--altora-ivory);
   --gold: var(--altora-champagne);
 }
+
+
+/* ALTORA — acabado visual de la home: contraste, ritmo y superficies */
+:root {
+  --altora-bordeaux: #4A1425;
+  --altora-bordeaux-deep: #35101D;
+  --altora-black: #170B10;
+  --altora-champagne: #D8B978;
+  --altora-crimson: #9F233D;
+  --altora-ivory: #F4EBDD;
+  --altora-muted: rgb(244 235 221 / 76%);
+  --altora-border: rgb(216 185 120 / 30%);
+}
+.luxury-site { background: var(--altora-bordeaux); color: var(--altora-ivory); }
+.luxury-header { border-color: rgb(216 185 120 / 26%); background: rgb(23 11 16 / 94%); color: var(--altora-ivory); }
+.luxury-header nav { color: rgb(244 235 221 / 78%); }
+.luxury-header nav a:hover, .luxury-header nav a:focus-visible { color: var(--altora-champagne); }
+.luxury-header > div > a { color: var(--altora-ivory); }
+.luxury-header button { border: 1px solid var(--altora-border); color: var(--altora-ivory); }
+.luxury-header button:last-child { border-color: var(--altora-champagne); background: var(--altora-champagne); color: var(--altora-black); }
+.luxury-hero { background: var(--altora-bordeaux); }
+.luxury-hero .hero-image { opacity: 1; }
+.luxury-hero .hero-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(23 11 16 / 42%), transparent 75%); }
+.luxury-hero h1 { text-wrap: balance; }
+.luxury-hero h1 span { color: var(--altora-champagne) !important; }
+.luxury-hero .rounded-full.border { border-color: var(--altora-border) !important; background: rgb(23 11 16 / 62%) !important; color: var(--altora-ivory) !important; }
+.luxury-search-panel { border-color: var(--altora-border); background: rgb(23 11 16 / 96%); color: var(--altora-ivory); }
+.luxury-search-panel > div:first-child { border-color: rgb(244 235 221 / 18%); }
+.luxury-search-panel .form-label { color: var(--altora-ivory); }
+.luxury-search-panel .form-input,
+.luxury-search-panel input,
+.luxury-search-panel select { border-color: rgb(244 235 221 / 24%); background: #2B111B; color: var(--altora-ivory); }
+.luxury-search-panel input::placeholder { color: rgb(244 235 221 / 54%); }
+.luxury-search-panel select option { background: var(--altora-bordeaux-deep); color: var(--altora-ivory); }
+.luxury-search-panel button[aria-pressed="true"],
+.luxury-search-panel button[type="submit"] { background: var(--altora-champagne); color: var(--altora-black); }
+.luxury-search-panel button[aria-pressed="false"] { color: var(--altora-ivory); }
+.luxury-search-panel .text-\[11px\], .luxury-search-panel .text-\[10px\] { color: rgb(244 235 221 / 76%); }
+.luxury-listings { color: var(--altora-ivory); }
+.luxury-listings h2, .luxury-listings h3 { color: var(--altora-ivory); }
+.luxury-listings p { color: rgb(244 235 221 / 76%); }
+.luxury-listings .listing-eyebrow, .luxury-listings .property-count { background: rgb(216 185 120 / 12%); color: var(--altora-champagne); }
+.luxury-listings [role="group"] { border-color: var(--altora-border); }
+.luxury-listings [role="group"] button[aria-pressed="true"] { border-color: var(--altora-champagne); color: var(--altora-champagne); }
+.luxury-listings [role="group"] button[aria-pressed="false"] { color: rgb(244 235 221 / 76%); }
+.luxury-listings .property-card { overflow: hidden; border-color: var(--altora-border); border-radius: 8px; background: var(--altora-bordeaux-deep); }
+.luxury-listings .property-card h3 { color: var(--altora-ivory); }
+.luxury-listings .property-card p { color: rgb(244 235 221 / 76%); }
+.luxury-listings .property-card .property-price, .luxury-listings .property-card .property-rating { color: var(--altora-champagne); }
+.luxury-listings .property-card .property-details { border-color: rgb(244 235 221 / 16%); color: var(--altora-ivory); }
+.luxury-listings .property-card .property-action { background: rgb(216 185 120 / 14%); color: var(--altora-champagne); }
+.luxury-listings .property-card .property-meta, .luxury-listings .property-card .property-owner { color: rgb(244 235 221 / 68%); }
+.luxury-listings .luxury-empty-state { border-color: var(--altora-border); background: var(--altora-bordeaux-deep); }
+.luxury-listings .luxury-empty-state p { color: rgb(244 235 221 / 76%); }
+.luxury-experience { border-color: var(--altora-border); background: var(--altora-ivory); color: var(--altora-bordeaux); }
+.luxury-experience h2, .luxury-experience h3 { color: var(--altora-bordeaux); }
+.luxury-experience p { color: #604652; }
+.luxury-experience article { border-color: rgb(74 20 37 / 14%); background: #FBF7F0; border-radius: 8px; }
+.luxury-experience .experience-number { background: var(--altora-bordeaux); color: var(--altora-champagne); }
+.luxury-publish { border-color: var(--altora-border); background: linear-gradient(120deg, var(--altora-black), var(--altora-bordeaux-deep)); border-radius: 8px; }
+.luxury-publish .publish-eyebrow { color: var(--altora-champagne); }
+.luxury-publish button { border-radius: 7px; background: var(--altora-champagne); color: var(--altora-black); }
+.luxury-footer { border-top-color: var(--altora-border); background: var(--altora-black); }
+.luxury-footer a:hover { color: var(--altora-champagne); }
+.form-label { color: var(--altora-bordeaux); }
+.form-input { border-color: rgb(74 20 37 / 24%); border-radius: 7px; background: #FBF7F0; color: var(--altora-bordeaux); }
+.form-input:focus { border-color: var(--altora-champagne); outline-color: rgb(216 185 120 / 35%); }
+.modal-panel { border: 1px solid var(--altora-border); border-radius: 8px; background: var(--altora-ivory); }
+.modal-panel h2, .modal-panel h3 { color: var(--altora-bordeaux); }
+.modal-panel p { color: #604652; }
+.modal-panel button, .modal-panel a { border-radius: 7px; }
+.property-card, .luxury-experience article, .luxury-publish, .modal-panel { transition: border-color 260ms ease, box-shadow 260ms ease, transform 260ms ease; }
+.property-card:hover { border-color: rgb(216 185 120 / 68%); box-shadow: 0 18px 48px rgb(0 0 0 / 20%); }
+.altora-story { background: var(--altora-black); color: var(--altora-ivory); }
+.altora-story__visual { z-index: 0; }
+.altora-story__image { opacity: 0; background-size: cover; background-repeat: no-repeat; transform: scale(1.035); }
+.altora-story__image.is-active { opacity: 1; transform: scale(1); }
+.altora-story__chapters { margin-top: -1px; }
+.altora-story__chapter { border-color: rgb(216 185 120 / 24%); background: rgb(23 11 16 / 96%); }
+.altora-story__chapter.is-active { border-color: var(--altora-champagne); background: var(--altora-bordeaux-deep); transform: translateY(-5px); }
+@media (prefers-reduced-motion: no-preference) {
+  .altora-story__image { transition: opacity 900ms ease, transform 1600ms cubic-bezier(.2,.7,.2,1); }
+  .altora-story__chapter { transition: border-color 500ms ease, background 500ms ease, transform 500ms ease; }
+}
+@media (max-width: 640px) {
+  .luxury-header > div { height: 64px; }
+  .luxury-hero { min-height: 590px; }
+  .luxury-hero .hero-image { background-position: center, center, 58% center; background-size: cover, cover, cover; }
+  .altora-story__visual { height: 68svh; min-height: 420px; }
+  .altora-story__chapters { margin-top: -1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .altora-story__image, .altora-story__chapter { transition: none !important; transform: none !important; }
+}
