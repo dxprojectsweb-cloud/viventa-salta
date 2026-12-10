@@ -35,7 +35,7 @@ const showDemoNotice = Number.isInteger(demoRetentionDays) && demoRetentionDays 
 
 const demoOwner: Property["owner"] = {
   id: "demo-owner-1",
-  full_name: "Equipo Viventa",
+  full_name: "Equipo ALTORA",
   phone: null,
   public_email: "consultas@example.com",
 };
@@ -235,7 +235,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
           onClick={onToggleFavorite}
           aria-pressed={favorite}
           aria-label={favorite ? `Quitar de favoritos: ${property.title}` : `Guardar en favoritos: ${property.title}`}
-          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#684a7c] shadow-sm transition-transform hover:scale-105 hover:bg-white"
+          className="absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center rounded-full bg-white/95 text-[#8B642A] shadow-sm transition-transform hover:scale-105 hover:bg-white"
         >
           <Icon name="heart" size={18} filled={favorite} />
         </button>
@@ -272,7 +272,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
         </div>
         {(hasPlan || has3d) && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {hasPlan && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Con plano</span>}
+            {hasPlan && <span className="rounded-full bg-[#F4F0E6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Con plano</span>}
             {has3d && <span className="rounded-full bg-[#f5f1f6] px-2.5 py-1 text-[10px] font-bold text-[#75627d]">Recorrido 3D</span>}
           </div>
         )}
@@ -282,7 +282,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
           <span className="inline-flex items-center gap-1.5"><Icon name="bath" size={15} /> {property.bathrooms} baños</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="area" size={15} /> {property.area} m²</span>
         </div>
-        <button type="button" onClick={onOpen} className="property-action mt-5 flex w-full items-center justify-between rounded-xl bg-[#f5f1f6] px-4 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#ece4f0]">
+        <button type="button" onClick={onOpen} className="property-action mt-5 flex w-full items-center justify-between rounded-xl bg-[#f5f1f6] px-4 py-3 text-[13px] font-bold text-[#684a7c] transition-colors hover:bg-[#E9DFC9]">
           Ver propiedad y plano <Icon name="arrow" size={16} />
         </button>
         <p className="property-owner mt-3 text-[11px] text-[#8b838d]">Anunciante: {property.owner.full_name} · {property.reviewCount} reseñas</p>
@@ -782,8 +782,8 @@ export default function PropertyApp() {
       <header className="luxury-header sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
           <a href="#inicio" className="flex items-center gap-2.5 text-[#292330] no-underline">
-            <Image src="/viventa-emblem.png" alt="" width={56} height={32} unoptimized className="h-8 w-14 object-contain" />
-            <span className="text-[22px] font-bold tracking-[-.8px]">viventa</span>
+            <Image src="/altora-mark.svg" alt="" width={56} height={32} unoptimized className="h-9 w-12 object-contain" />
+            <span className="text-[21px] font-extrabold tracking-[.22em]">ALTORA</span>
           </a>
           <nav aria-label="Navegación principal" className="hidden items-center gap-7 text-[13px] font-semibold text-[#716a75] md:flex">
             <a href="#propiedades" className="transition-colors hover:text-[#684a7c]">Propiedades</a>
@@ -796,12 +796,12 @@ export default function PropertyApp() {
               {isSupabaseConfigured ? "● Conectado" : "● Modo muestra"}
             </span>
             {profile ? (
-              <button type="button" onClick={() => { setFormError(""); setAccountOpen(true); }} className="inline-flex items-center gap-2 rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">
+              <button type="button" onClick={() => { setFormError(""); setAccountOpen(true); }} className="inline-flex items-center gap-2 rounded-full bg-[#8B642A] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#6C4D22]">
                 <Icon name="user" size={15} /> Mi cuenta
               </button>
             ) : (
               <>
-                <button type="button" onClick={() => showAuth("login")} className="hidden rounded-full px-4 py-2.5 text-[12px] font-bold text-[#684a7c] hover:bg-[#f1ecf7] sm:inline-flex">Ingresar</button>
+                <button type="button" onClick={() => showAuth("login")} className="hidden rounded-full px-4 py-2.5 text-[12px] font-bold text-[#684a7c] hover:bg-[#F4F0E6] sm:inline-flex">Ingresar</button>
                 <button type="button" onClick={() => showAuth("signup")} className="rounded-full bg-[#684a7c] px-4 py-2.5 text-[12px] font-bold text-white hover:bg-[#563a69]">Crear cuenta <span className="hidden sm:inline">gratis</span></button>
               </>
             )}
@@ -862,7 +862,7 @@ export default function PropertyApp() {
             <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.95fr)_minmax(0,.7fr)_minmax(0,.7fr)_minmax(0,1fr)_auto] lg:items-end">
               <label className="form-label min-w-0">
                 Barrio o zona
-                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#e8e1e9] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
+                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#E4D6BA] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
                   <Icon name="pin" size={17} />
                   <input aria-label="Barrio o zona" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Tres Cerritos" className="w-full border-0 bg-transparent text-[13px] font-medium text-[#292330] outline-none placeholder:text-[#a79dac]" />
                 </span>
@@ -920,7 +920,7 @@ export default function PropertyApp() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {hasActiveFilters && (
-                <button type="button" onClick={clearFilters} className="rounded-full border border-[#e7deeb] px-3.5 py-2 text-[11px] font-bold text-[#684a7c] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
+                <button type="button" onClick={clearFilters} className="rounded-full border border-[#E4D6BA] px-3.5 py-2 text-[11px] font-bold text-[#684a7c] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
               )}
               <span className="property-count rounded-full bg-[#f1ecf7] px-3.5 py-2 text-[11px] font-bold text-[#684a7c]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
             </div>
@@ -936,7 +936,7 @@ export default function PropertyApp() {
                     type="button"
                     onClick={() => setPropertyTypeFilter(category.id)}
                     aria-pressed={active}
-                    className={`-mb-px flex shrink-0 flex-col items-center gap-1.5 border-b-2 px-4 pb-3 pt-1 text-[11px] font-bold transition-colors ${active ? "border-[#684a7c] text-[#684a7c]" : "border-transparent text-[#887b8d] hover:text-[#684a7c]"}`}
+                    className={`-mb-px flex shrink-0 flex-col items-center gap-1.5 border-b-2 px-4 pb-3 pt-1 text-[11px] font-bold transition-colors ${active ? "border-[#8B642A] text-[#684a7c]" : "border-transparent text-[#887b8d] hover:text-[#684a7c]"}`}
                   >
                     <Icon name={category.icon} size={22} />
                     {category.label}
@@ -1032,8 +1032,8 @@ export default function PropertyApp() {
       <footer className="luxury-footer bg-[#211b29] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="#inicio" className="flex w-fit items-center gap-2.5 text-white no-underline">
-            <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-7 w-12 object-contain" />
-            <span className="text-[18px] font-bold tracking-[-.6px]">viventa</span>
+            <Image src="/viventa-emblem.png" alt="" width={48} height={28} unoptimized className="h-8 w-11 object-contain" />
+            <span className="text-[18px] font-extrabold tracking-[.2em]">ALTORA</span>
           </a>
           <div className="max-w-[610px] text-[11px] leading-5 text-white/55">
             <p>Cada anunciante es responsable por la información, disponibilidad y condiciones de su publicación. Las reseñas reflejan experiencias de usuarios.</p>
@@ -1048,7 +1048,7 @@ export default function PropertyApp() {
       </footer>
 
       {authOpen && (
-        <Modal title={authMode === "signup" ? "Creá tu cuenta" : "Ingresá a Viventa"} onClose={() => setAuthOpen(false)}>
+        <Modal title={authMode === "signup" ? "Creá tu cuenta" : "Ingresá a ALTORA"} onClose={() => setAuthOpen(false)}>
           <p className="mb-5 text-[13px] leading-5 text-[#756d79]">{authMode === "signup" ? "Elegí tu perfil para empezar a publicar o encontrar tu próximo hogar." : "Ingresá con el correo y la contraseña de tu cuenta."}</p>
           {showDemoNotice && authMode === "signup" && (
             <p className="mb-4 rounded-xl border border-[#eadfce] bg-[#faf5ed] px-4 py-3 text-[12px] leading-5 text-[#725b3c]">
@@ -1065,7 +1065,7 @@ export default function PropertyApp() {
               {authMode === "signup" && (
                 <>
                   <label className="form-label">Nombre y apellido<input required name="fullName" autoComplete="name" minLength={2} className="form-input" placeholder="Tu nombre" /></label>
-                  <label className="form-label">Quiero usar Viventa como
+                  <label className="form-label">Quiero usar ALTORA como
                     <select required name="role" className="form-input">
                       <option value="client">Cliente (comprador o inquilino)</option>
                       <option value="owner">Propietario o vendedor (publica propiedades)</option>
