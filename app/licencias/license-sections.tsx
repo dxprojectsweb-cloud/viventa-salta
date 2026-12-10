@@ -8,7 +8,7 @@ export function Hero() {
       <div className="mx-auto max-w-[1240px] px-5 py-16 lg:px-8 lg:py-24">
         <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[11px] font-semibold text-[#F5F7FA]">Para portales e inmobiliarias</span>
         <h1 className="mt-6 max-w-[760px] text-[38px] font-bold leading-[1.05] tracking-[-1.6px] text-white sm:text-[52px]">
-          Licencia la plataforma <span className="text-[#D9A441]">Viventa.</span>
+          Licencia la plataforma <span className="text-[#D9A441]">ALTORA.</span>
         </h1>
         <p className="mt-5 max-w-[580px] text-[16px] leading-7 text-white/75">
           Una experiencia de búsqueda inmobiliaria sin saltos entre pestañas, con planos, ubicación, consultas y reputación visible de cada anunciante.
