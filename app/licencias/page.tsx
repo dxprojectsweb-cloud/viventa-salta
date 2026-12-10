@@ -26,7 +26,7 @@ export default function LicensesPage() {
           </Link>
           <div className="flex items-center gap-2">
             <Link href="/" className="hidden rounded-[7px] px-4 py-2.5 text-[12px] font-bold text-[#4A1425] hover:bg-[#4A1425] sm:inline-flex">Ver propiedades</Link>
-            <a href="#contacto" className="rounded-[7px] bg-[#4A1425] px-4 py-2.5 text-[12px] font-bold text-white no-underline hover:bg-[#041328]">Contacto</a>
+            <a href="#contacto" className="rounded-[7px] bg-[#4A1425] px-4 py-2.5 text-[12px] font-bold text-white no-underline hover:bg-[#35101D]">Contacto</a>
           </div>
         </div>
       </header>
