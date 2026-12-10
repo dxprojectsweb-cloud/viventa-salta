@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  applicationName: "Viventa",
-  title: "Viventa | Encontrá tu lugar en Salta",
-  description: "Explorá propiedades en venta y alquiler en Salta. Consultá planos, ubicación, contacto y valoraciones de la comunidad.",
+  applicationName: "ALTORA",
+  title: "ALTORA | Espacios en otra dimensión",
+  description: "Descubrí propiedades en Salta con planos 2D, recorridos 3D, ubicación y contacto directo. ALTORA: espacios en otra dimensión.",
   openGraph: {
-    title: "Viventa | Encontrá tu lugar en Salta",
-    description: "Propiedades en venta y alquiler con planos, ubicación y contacto directo.",
+    title: "ALTORA | Espacios en otra dimensión",
+    description: "Propiedades en Salta con planos 2D, recorridos 3D, ubicación y contacto directo.",
     locale: "es_AR",
     type: "website",
   },
@@ -28,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-AR"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${montserrat.variable} h-full antialiased`
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
