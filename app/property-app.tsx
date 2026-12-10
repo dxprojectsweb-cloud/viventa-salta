@@ -6,6 +6,7 @@ import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { toggleFavorite, useFavoriteIds } from "./favorites";
+import PwaInstallPrompt from "./pwa-install";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 type ProfileContact = Database["public"]["Tables"]["profile_contacts"]["Row"];
@@ -774,6 +775,7 @@ export default function PropertyApp() {
 
   return (
     <div className="luxury-site min-h-screen">
+      <PwaInstallPrompt />
       {showDemoNotice && (
         <p role="note" className="bg-[#681F32] px-5 py-2 text-center text-[11px] font-semibold leading-5 text-white/90">
           Versión de demostración: las cuentas y avisos se eliminan automáticamente a los {demoRetentionDays} días. Evitá cargar datos personales reales.
