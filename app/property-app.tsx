@@ -779,7 +779,7 @@ export default function PropertyApp() {
           Versión de demostración: las cuentas y avisos se eliminan automáticamente a los {demoRetentionDays} días. Evitá cargar datos personales reales.
         </p>
       )}
-      <header className="luxury-header sticky top-0 z-30 border-b border-[#eee9f2] bg-[#fbfaf8]/95 backdrop-blur-md">
+      <header className="luxury-header sticky top-0 z-30 border-b border-[#E4D6BA] bg-[#fbfaf8]/95 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between gap-4 px-5 lg:px-8">
           <a href="#inicio" className="flex items-center gap-2.5 text-[#292330] no-underline">
             <Image src="/altora-mark.svg" alt="" width={56} height={32} unoptimized className="h-9 w-12 object-contain" />
@@ -815,7 +815,7 @@ export default function PropertyApp() {
           <div className="mx-auto grid min-h-[500px] max-w-[1240px] items-center gap-9 px-5 pb-24 pt-28 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:pb-28 lg:pt-32">
             <div className="relative z-10 max-w-[640px]">
               <span className="inline-flex items-center gap-2 rounded-full border border-[#D9A441]/50 bg-[#061A35]/45 px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[1.8px] text-[#F5F7FA]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#D9A441]" /> Descubrí otra perspectiva
+                <span className="h-1.5 w-1.5 rounded-full bg-[#681F32]" /> Descubrí otra perspectiva
               </span>
               <h1 className="mt-6 max-w-[690px] text-[45px] font-bold leading-[1.03] tracking-[-2px] text-white sm:text-[62px] lg:text-[72px]">
                 Encontrá el espacio
@@ -862,7 +862,7 @@ export default function PropertyApp() {
             <div className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,.95fr)_minmax(0,.7fr)_minmax(0,.7fr)_minmax(0,1fr)_auto] lg:items-end">
               <label className="form-label min-w-0">
                 Barrio o zona
-                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#E4D6BA] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#cbb5d8]">
+                <span className="flex h-[48px] items-center gap-2 rounded-xl border border-[#E4D6BA] px-3 text-[#72568a] focus-within:ring-2 focus-within:ring-[#C9AB6E]">
                   <Icon name="pin" size={17} />
                   <input aria-label="Barrio o zona" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ej. Tres Cerritos" className="w-full border-0 bg-transparent text-[13px] font-medium text-[#292330] outline-none placeholder:text-[#a79dac]" />
                 </span>
@@ -903,7 +903,7 @@ export default function PropertyApp() {
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-[10px] font-bold uppercase tracking-[.8px] text-[#93899a]">Zonas buscadas</span>
               {["Centro", "Tres Cerritos", "Grand Bourg", "Zona norte"].map((area) => (
-                <button key={area} type="button" onClick={() => setQuery(area)} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-colors ${query === area ? "border-[#cbb5d8] bg-[#f5f0f7] text-[#8B642A]" : "border-[#eee9f2] text-[#756d79] hover:border-[#cbb5d8]"}`}>
+                <button key={area} type="button" onClick={() => setQuery(area)} className={`rounded-full border px-3 py-1.5 text-[10px] font-semibold transition-colors ${query === area ? "border-[#C9AB6E] bg-[#F4F0E6] text-[#8B642A]" : "border-[#E4D6BA] text-[#756d79] hover:border-[#C9AB6E]"}`}>
                   {area}
                 </button>
               ))}
@@ -920,13 +920,13 @@ export default function PropertyApp() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {hasActiveFilters && (
-                <button type="button" onClick={clearFilters} className="rounded-full border border-[#E4D6BA] px-3.5 py-2 text-[11px] font-bold text-[#8B642A] transition-colors hover:bg-[#f8f5f9]">Limpiar filtros</button>
+                <button type="button" onClick={clearFilters} className="rounded-full border border-[#E4D6BA] px-3.5 py-2 text-[11px] font-bold text-[#8B642A] transition-colors hover:bg-[#F4F0E6]">Limpiar filtros</button>
               )}
               <span className="property-count rounded-full bg-[#F4F0E6] px-3.5 py-2 text-[11px] font-bold text-[#8B642A]">{visibleProperties.length} {visibleProperties.length === 1 ? "propiedad" : "propiedades"}</span>
             </div>
           </div>
 
-          <div className="mt-7 flex items-end gap-3 border-b border-[#eee9f2]">
+          <div className="mt-7 flex items-end gap-3 border-b border-[#E4D6BA]">
             <div role="group" aria-label="Categorías de propiedades" className="scroll-row flex min-w-0 flex-1 gap-1 overflow-x-auto">
               {propertyCategories.map((category) => {
                 const active = propertyTypeFilter === category.id;
@@ -948,7 +948,7 @@ export default function PropertyApp() {
               type="button"
               onClick={() => setFavoritesOnly((value) => !value)}
               aria-pressed={favoritesOnly}
-              className={`mb-3 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors ${favoritesOnly ? "border-[#8B642A] bg-[#8B642A] text-white" : "border-[#E4D6BA] text-[#8B642A] hover:bg-[#f8f5f9]"}`}
+              className={`mb-3 inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors ${favoritesOnly ? "border-[#8B642A] bg-[#8B642A] text-white" : "border-[#E4D6BA] text-[#8B642A] hover:bg-[#F4F0E6]"}`}
             >
               <Icon name="heart" size={14} filled={favoritesOnly} /> Favoritos{favoriteCount > 0 && <span aria-label={`${favoriteCount} guardados`}>({favoriteCount})</span>}
             </button>
@@ -988,7 +988,7 @@ export default function PropertyApp() {
           {!isSupabaseConfigured && <p className="mt-5 text-center text-[11px] leading-5 text-[#8b838d]">Vista de presentación con propiedades y puntuaciones ilustrativas. Configurá Supabase para habilitar cuentas, publicaciones y reseñas reales.</p>}
         </section>
 
-        <section id="experiencia" className="luxury-experience border-y border-[#eee9f2] bg-white">
+        <section id="experiencia" className="luxury-experience border-y border-[#E4D6BA] bg-white">
           <div className="mx-auto max-w-[1240px] px-5 py-14 lg:px-8 lg:py-16">
             <div className="mx-auto max-w-2xl text-center">
               <p className="mb-2 text-[11px] font-bold uppercase tracking-[1.8px] text-[#D9A441]">Una experiencia completa</p>
@@ -1001,7 +1001,7 @@ export default function PropertyApp() {
                 { title: "Llegá fácilmente", text: "Revisá la dirección y abrí el mapa para ubicar la propiedad en la ciudad." },
                 { title: "Conocé a las personas", text: "Contactá al anunciante y consultá las valoraciones de la comunidad." },
               ].map((item, index) => (
-                <article key={item.title} className="rounded-[18px] border border-[#eee9f2] bg-[#fbfaf8] p-5">
+                <article key={item.title} className="rounded-[18px] border border-[#E4D6BA] bg-[#fbfaf8] p-5">
                   <span className="experience-number grid h-9 w-9 place-items-center rounded-xl bg-[#F4F0E6] text-[12px] font-extrabold text-[#8B642A]">0{index + 1}</span>
                   <h3 className="mt-4 text-[16px] font-bold">{item.title}</h3>
                   <p className="mt-2 text-[12px] leading-5 text-[#756d79]">{item.text}</p>
@@ -1051,12 +1051,12 @@ export default function PropertyApp() {
         <Modal title={authMode === "signup" ? "Creá tu cuenta" : "Ingresá a ALTORA"} onClose={() => setAuthOpen(false)}>
           <p className="mb-5 text-[13px] leading-5 text-[#756d79]">{authMode === "signup" ? "Elegí tu perfil para empezar a publicar o encontrar tu próximo hogar." : "Ingresá con el correo y la contraseña de tu cuenta."}</p>
           {showDemoNotice && authMode === "signup" && (
-            <p className="mb-4 rounded-xl border border-[#eadfce] bg-[#faf5ed] px-4 py-3 text-[12px] leading-5 text-[#725b3c]">
+            <p className="mb-4 rounded-xl border border-[#eadfce] bg-[#F6F0E3] px-4 py-3 text-[12px] leading-5 text-[#725b3c]">
               <strong>Cuenta de demostración.</strong> Se elimina automáticamente a los {demoRetentionDays} días, junto con tus avisos, consultas y reseñas. Evitá cargar datos personales reales.
             </p>
           )}
           {!isSupabaseConfigured ? (
-            <div className="rounded-xl border border-[#eadfce] bg-[#faf5ed] p-4 text-[13px] leading-5 text-[#725b3c]">
+            <div className="rounded-xl border border-[#eadfce] bg-[#F6F0E3] p-4 text-[13px] leading-5 text-[#725b3c]">
               <strong>Las cuentas reales se activan al conectar Supabase.</strong>
               <p className="mt-1">La guía de configuración está en el README. No guardamos contraseñas en este modo de muestra.</p>
             </div>
@@ -1093,7 +1093,7 @@ export default function PropertyApp() {
           <div className="grid gap-6 md:grid-cols-[1.05fr_.95fr]">
             <div>
               <div role="img" aria-label={`Fotografía de ${selectedProperty.title}`} className="property-photo h-[230px] rounded-2xl" style={{ backgroundImage: `url("${safeHttpsUrl(selectedProperty.image_url) ?? (selectedProperty.demo ? selectedProperty.image_url : "")}")` }} />
-              <div className="mt-4 rounded-2xl border border-[#eee9f2] bg-[#fbfaf8] p-4">
+              <div className="mt-4 rounded-2xl border border-[#E4D6BA] bg-[#fbfaf8] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div><p className="text-[11px] font-bold uppercase tracking-[1px] text-[#927ba1]">Plano de planta</p><p className="mt-1 text-[12px] text-[#756d79]">Distribución ilustrativa de los ambientes</p></div>
                   {selectedProperty.model_3d_url && safeHttpsUrl(selectedProperty.model_3d_url) && (
@@ -1104,7 +1104,7 @@ export default function PropertyApp() {
                   <div role="img" aria-label="Plano de la propiedad" className="mt-3 h-[200px] rounded-xl bg-white bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url("${selectedProperty.demo && selectedProperty.floor_plan_url.startsWith("/") ? selectedProperty.floor_plan_url : safeHttpsUrl(selectedProperty.floor_plan_url) ?? ""}")` }} />
                 )}
               </div>
-              <div className="mt-4 rounded-2xl border border-[#eee9f2] p-4">
+              <div className="mt-4 rounded-2xl border border-[#E4D6BA] p-4">
                 <p className="text-[11px] font-bold uppercase tracking-[1px] text-[#927ba1]">Ubicación</p>
                 <p className="mt-1 text-[13px] font-semibold">{selectedProperty.address}, {selectedProperty.neighborhood}</p>
                 <div className="map-preview mt-3 overflow-hidden rounded-xl">
@@ -1131,7 +1131,7 @@ export default function PropertyApp() {
                 <span><Icon name="area" size={16} /><br />{selectedProperty.area} m²</span>
               </div>
               <p className="mt-4 text-[13px] leading-6 text-[#756d79]">{selectedProperty.description}</p>
-              <div className="mt-5 rounded-2xl border border-[#eee9f2] p-4">
+              <div className="mt-5 rounded-2xl border border-[#E4D6BA] p-4">
                 <div className="flex items-center justify-between gap-3">
                   <div><p className="text-[10px] font-bold uppercase tracking-[1px] text-[#927ba1]">Anunciante</p><p className="mt-1 text-[14px] font-bold">{selectedProperty.owner.full_name}</p></div>
                   <div className="text-right">
@@ -1146,13 +1146,13 @@ export default function PropertyApp() {
                   <a href={`https://wa.me/${selectedProperty.owner.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#287653] px-4 py-3 text-[13px] font-bold text-white no-underline hover:bg-[#1e6545]">Consultar por WhatsApp</a>
                 )}
                 {selectedProperty.owner.public_email && (
-                  <a href={`mailto:${selectedProperty.owner.public_email}?subject=${encodeURIComponent(`Consulta: ${selectedProperty.title}`)}`} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E4D6BA] px-4 py-3 text-[13px] font-bold text-[#8B642A] no-underline hover:bg-[#f8f5f9]">Escribir al anunciante</a>
+                  <a href={`mailto:${selectedProperty.owner.public_email}?subject=${encodeURIComponent(`Consulta: ${selectedProperty.title}`)}`} className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E4D6BA] px-4 py-3 text-[13px] font-bold text-[#8B642A] no-underline hover:bg-[#F4F0E6]">Escribir al anunciante</a>
                 )}
                 {!selectedProperty.demo && profile?.role === "client" && (
                   <button type="button" onClick={() => { setFormError(""); setInquiryProperty(selectedProperty); }} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">Enviar una consulta</button>
                 )}
                 {!profile && <button type="button" onClick={() => showAuth("signup")} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#8B642A] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#6C4D22]">Creá una cuenta para consultar</button>}
-                {selectedProperty.demo && <p className="rounded-lg bg-[#faf5ed] px-3 py-2 text-center text-[10px] text-[#846542]">Contacto y reseñas ilustrativos de una publicación de muestra.</p>}
+                {selectedProperty.demo && <p className="rounded-lg bg-[#F6F0E3] px-3 py-2 text-center text-[10px] text-[#846542]">Contacto y reseñas ilustrativos de una publicación de muestra.</p>}
               </div>
             </div>
           </div>
@@ -1162,7 +1162,7 @@ export default function PropertyApp() {
       {inquiryProperty && (
         <Modal title="Enviar consulta" onClose={() => setInquiryProperty(null)}>
           {!profile ? (
-            <div className="rounded-xl bg-[#f8f5f9] p-4 text-[13px] leading-5 text-[#756d79]">Iniciá sesión como cliente para dejar una consulta y contactar al anunciante.</div>
+            <div className="rounded-xl bg-[#F4F0E6] p-4 text-[13px] leading-5 text-[#756d79]">Iniciá sesión como cliente para dejar una consulta y contactar al anunciante.</div>
           ) : (
             <form onSubmit={handleInquiry} className="space-y-3">
               <p className="text-[13px] leading-5 text-[#756d79]">Tu mensaje se compartirá con <strong>{inquiryProperty.owner.full_name}</strong> sobre “{inquiryProperty.title}”.</p>
@@ -1201,7 +1201,7 @@ export default function PropertyApp() {
 
       {accountOpen && profile && (
         <Modal title="Mi cuenta" onClose={() => setAccountOpen(false)} wide>
-          <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#f8f5f9] p-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-3 rounded-2xl bg-[#F4F0E6] p-4 sm:flex-row sm:items-center">
             <div><p className="text-[16px] font-bold">{profile.full_name}</p><p className="mt-1 text-[12px] text-[#756d79]">{profile.role === "owner" ? "Propietario o vendedor" : "Cliente (comprador o inquilino)"}</p></div>
             {profile.role === "owner" && <button type="button" onClick={() => { setAccountOpen(false); setFormError(""); setListingOpen(true); }} className="rounded-full bg-[#8B642A] px-4 py-2.5 text-[12px] font-bold text-white">+ Publicar propiedad</button>}
           </div>
@@ -1210,7 +1210,7 @@ export default function PropertyApp() {
           {inquiries.length ? (
             <div className="mt-4 max-h-[45vh] space-y-3 overflow-y-auto pr-1">
               {inquiries.map((item) => (
-                <article key={item.inquiry.id} className="rounded-xl border border-[#eee9f2] p-4">
+                <article key={item.inquiry.id} className="rounded-xl border border-[#E4D6BA] p-4">
                   <p className="text-[12px] font-semibold text-[#756d79]">{profile.role === "owner" ? "Consulta recibida" : "Tu consulta"} · {item.listing.title}</p>
                   <p className="mt-1 text-[13px] font-bold">Valorar a {item.target.full_name}</p>
                   <p className="mt-2 rounded-lg bg-[#fbfaf8] px-3 py-2 text-[12px] leading-5 text-[#756d79]">{item.inquiry.message}</p>
@@ -1230,7 +1230,7 @@ export default function PropertyApp() {
             </div>
           ) : <p className="mt-4 rounded-xl border border-dashed border-[#C8B58F] p-5 text-center text-[12px] text-[#756d79]">Todavía no hay consultas vinculadas a tu cuenta.</p>}
           {formError && <p role="alert" className="mt-4 rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838]">{formError}</p>}
-          <button type="button" onClick={() => void handleSignOut()} className="mt-5 rounded-lg border border-[#E4D6BA] px-4 py-2.5 text-[12px] font-bold text-[#8B642A] hover:bg-[#f8f5f9]">Cerrar sesión</button>
+          <button type="button" onClick={() => void handleSignOut()} className="mt-5 rounded-lg border border-[#E4D6BA] px-4 py-2.5 text-[12px] font-bold text-[#8B642A] hover:bg-[#F4F0E6]">Cerrar sesión</button>
         </Modal>
       )}
     </div>
