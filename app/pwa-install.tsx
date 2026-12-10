@@ -1,6 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+
+const subscribeStandalone = (callback: () => void) => {
+  const media = window.matchMedia("(display-mode: standalone)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+};
+const getStandalone = () => window.matchMedia("(display-mode: standalone)").matches
+  || (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
+const getIos = () => /iphone|ipad|ipod/i.test(window.navigator.userAgent)
+  || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
 
 type InstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -9,24 +20,20 @@ type InstallPromptEvent = Event & {
 
 export default function PwaInstallPrompt() {
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
-  const [isIos, setIsIos] = useState(false);
-  const [isInstalled, setIsInstalled] = useState(false);
+  const isStandalone = useSyncExternalStore(subscribeStandalone, getStandalone, () => false);
+  const isIos = useSyncExternalStore(() => () => {}, getIos, () => false);
+  const [installedByEvent, setInstalledByEvent] = useState(false);
+  const isInstalled = isStandalone || installedByEvent;
   const [showIosHelp, setShowIosHelp] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    const standalone = window.matchMedia("(display-mode: standalone)").matches
-      || (window.navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setIsInstalled(standalone);
-    setIsIos(/iphone|ipad|ipod/i.test(window.navigator.userAgent)
-      || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1));
-
     const handleInstallAvailable = (event: Event) => {
       event.preventDefault();
       setInstallEvent(event as InstallPromptEvent);
     };
     const handleInstalled = () => {
-      setIsInstalled(true);
+      setInstalledByEvent(true);
       setInstallEvent(null);
     };
 
@@ -65,7 +72,7 @@ export default function PwaInstallPrompt() {
   return (
     <aside className="pwa-install fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-md items-center gap-3 rounded-2xl border px-4 py-3 shadow-2xl sm:bottom-5">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl" aria-hidden="true">
-        <img src="/altora-app-icon.svg" alt="" width="32" height="32" />
+        <Image src="/altora-app-icon.svg" alt="" width={32} height={32} unoptimized />
       </span>
       <div className="min-w-0 flex-1">
         <p className="text-sm font-bold">ALTORA en tu celular</p>
