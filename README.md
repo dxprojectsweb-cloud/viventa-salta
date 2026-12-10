@@ -1,4 +1,4 @@
-# Viventa
+# ALTORA
 
 Plataforma inmobiliaria responsive para explorar y publicar propiedades en Salta, en venta o alquiler. Incluye fichas con planos 2D, enlaces opcionales a recorridos 3D, ubicación, contacto con el anunciante, cuentas por perfil y reseñas recíprocas entre clientes y propietarios.
 
