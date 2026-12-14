@@ -8,6 +8,7 @@ import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 import { toggleFavorite, useFavoriteIds } from "./favorites";
 import PwaInstallPrompt from "./pwa-install";
 import ScrollStory from "./_components/scroll-story";
+import SupportContact from "./_components/support-contact";
 
 type Profile = Database["public"]["Tables"]["profiles"]["Row"];
 type ProfileContact = Database["public"]["Tables"]["profile_contacts"]["Row"];
@@ -175,6 +176,8 @@ const propertyCategories: { id: string; label: string; icon: IconName }[] = [
   { id: "departamento", label: "Departamentos", icon: "building" },
   { id: "ph", label: "PH", icon: "layers" },
   { id: "terreno", label: "Terrenos", icon: "land" },
+  { id: "casa eventual", label: "Casas eventuales", icon: "home" },
+  { id: "salón de eventos", label: "Salones", icon: "building" },
 ];
 
 type CardSlide = { src: string; label: string; kind: "photo" | "plan" };
@@ -228,7 +231,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
             />
           )}
           <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold text-[#3b3340]">
-            {property.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}
+            {property.operation === "sale" ? "EN VENTA" : property.property_type.toLocaleLowerCase("es-AR") === "salón de eventos" ? "POR EVENTO" : property.property_type.toLocaleLowerCase("es-AR") === "casa eventual" ? "POR ESTADÍA" : "EN ALQUILER"}
           </span>
           {property.demo && <span className="absolute bottom-4 left-4 rounded-full bg-[#681F32]/85 px-3 py-1.5 text-[10px] font-bold text-white">AVISO DE MUESTRA</span>}
         </button>
@@ -278,7 +281,7 @@ function PropertyCard({ property, onOpen, favorite, onToggleFavorite }: { proper
             {has3d && <span className="rounded-full bg-[#F4F0E6] px-2.5 py-1 text-[10px] font-bold text-[#A17A39]">Recorrido 3D</span>}
           </div>
         )}
-        <p className="property-price mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#8B642A]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+        <p className="property-price mt-4 text-[21px] font-extrabold tracking-[-.6px] text-[#8B642A]">{formatPrice(property.price, property.currency)}{property.operation === "rent" && <span className="ml-1 text-[12px] font-semibold text-[#887b8d]">{property.property_type.toLocaleLowerCase("es-AR") === "salón de eventos" ? "/ evento" : property.property_type.toLocaleLowerCase("es-AR") === "casa eventual" ? "/ estadía" : "/ mes"}</span>}</p>
         <div className="property-details mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#f0ecef] pt-4 text-[12px] font-medium text-[#716a75]">
           <span className="inline-flex items-center gap-1.5"><Icon name="bed" size={15} /> {property.bedrooms} dorm.</span>
           <span className="inline-flex items-center gap-1.5"><Icon name="bath" size={15} /> {property.bathrooms} baños</span>
@@ -792,6 +795,7 @@ export default function PropertyApp() {
             <a href="#propiedades" className="transition-colors hover:text-[#8B642A]">Propiedades</a>
             <a href="#experiencia" className="transition-colors hover:text-[#8B642A]">Cómo funciona</a>
             <a href="#publicar" className="transition-colors hover:text-[#8B642A]">Publicar</a>
+            <a href="#soporte" className="transition-colors hover:text-[#8B642A]">Soporte</a>
             <a href="/licencias" className="transition-colors hover:text-[#8B642A]">Licencias</a>
           </nav>
           <div className="flex items-center gap-2">
@@ -877,6 +881,8 @@ export default function PropertyApp() {
                   <option value="departamento">Departamento</option>
                   <option value="ph">PH</option>
                   <option value="terreno">Terreno</option>
+                  <option value="casa eventual">Casa eventual</option>
+                  <option value="salón de eventos">Salón de eventos</option>
                 </select>
               </label>
               <label className="form-label min-w-0">Dormitorios
@@ -1034,6 +1040,10 @@ export default function PropertyApp() {
         </section>
       </main>
 
+      <section id="soporte" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-16 lg:px-8">
+          <SupportContact />
+        </section>
+
       <footer className="luxury-footer bg-[#041328] text-white">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 py-7 sm:flex-row sm:items-center sm:justify-between lg:px-8">
           <a href="#inicio" className="flex w-fit items-center gap-2.5 text-white no-underline">
@@ -1126,10 +1136,10 @@ export default function PropertyApp() {
             </div>
             <div>
               <div className="flex flex-wrap gap-2">
-                <span className="rounded-full bg-[#F4F0E6] px-3 py-1.5 text-[10px] font-bold text-[#8B642A]">{selectedProperty.operation === "sale" ? "EN VENTA" : "EN ALQUILER"}</span>
+                <span className="rounded-full bg-[#F4F0E6] px-3 py-1.5 text-[10px] font-bold text-[#8B642A]">{selectedProperty.operation === "sale" ? "EN VENTA" : selectedProperty.property_type.toLocaleLowerCase("es-AR") === "salón de eventos" ? "POR EVENTO" : selectedProperty.property_type.toLocaleLowerCase("es-AR") === "casa eventual" ? "POR ESTADÍA" : "EN ALQUILER"}</span>
                 {selectedProperty.demo && <span className="rounded-full bg-[#f4eee5] px-3 py-1.5 text-[10px] font-bold text-[#846542]">AVISO DE MUESTRA</span>}
               </div>
-              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#8B642A]">{formatPrice(selectedProperty.price, selectedProperty.currency)}{selectedProperty.operation === "rent" && <span className="ml-1 text-[13px] font-semibold text-[#887b8d]">/ mes</span>}</p>
+              <p className="mt-4 text-[27px] font-extrabold tracking-[-.8px] text-[#8B642A]">{formatPrice(selectedProperty.price, selectedProperty.currency)}{selectedProperty.operation === "rent" && <span className="ml-1 text-[13px] font-semibold text-[#887b8d]">{selectedProperty.property_type.toLocaleLowerCase("es-AR") === "salón de eventos" ? "/ evento" : selectedProperty.property_type.toLocaleLowerCase("es-AR") === "casa eventual" ? "/ estadía" : "/ mes"}</span>}</p>
               <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-[#f8f6f8] p-3 text-center text-[11px] font-semibold text-[#6e6572]">
                 <span><Icon name="bed" size={16} /><br />{selectedProperty.bedrooms} dorm.</span>
                 <span><Icon name="bath" size={16} /><br />{selectedProperty.bathrooms} baños</span>
@@ -1185,7 +1195,7 @@ export default function PropertyApp() {
             <label className="form-label sm:col-span-2">Título<input required name="title" minLength={5} maxLength={100} className="form-input" placeholder="Ej. Casa luminosa en Tres Cerritos" /></label>
             <label className="form-label sm:col-span-2">Descripción<textarea required name="description" minLength={10} maxLength={2000} rows={3} className="form-input resize-y" placeholder="Contá qué hace especial a tu propiedad" /></label>
             <label className="form-label">Operación<select name="operation" className="form-input"><option value="rent">Alquiler</option><option value="sale">Venta</option></select></label>
-            <label className="form-label">Tipo<select name="propertyType" className="form-input"><option>Casa</option><option>Departamento</option><option>PH</option><option>Terreno</option></select></label>
+            <label className="form-label">Tipo<select name="propertyType" className="form-input"><option>Casa</option><option>Departamento</option><option>PH</option><option>Terreno</option><option>Casa eventual</option><option>Salón de eventos</option></select></label>
             <label className="form-label">Precio<input required name="price" type="number" min="1" step="1" className="form-input" placeholder="520000" /></label>
             <label className="form-label">Moneda<select name="currency" className="form-input"><option>ARS</option><option>USD</option></select></label>
             <label className="form-label">Dormitorios<input required name="bedrooms" type="number" min="0" max="30" defaultValue="2" className="form-input" /></label>
