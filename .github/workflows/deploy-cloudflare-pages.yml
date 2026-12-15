@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/altora-frontend
   pull_request:
     branches:
       - main
@@ -53,9 +54,9 @@ jobs:
           fi
 
       - name: Deploy to Cloudflare Pages
-        if: github.event_name == 'push' && steps.deployment.outputs.enabled == 'true'
+        if: github.event_name != 'pull_request' && steps.deployment.outputs.enabled == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLT }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLAID }}
-          command: pages deploy out --project-name=viventa-salta --branch=main
+          command: pages deploy out --project-name=viventa-salta --branch=${{ github.ref_name }}
