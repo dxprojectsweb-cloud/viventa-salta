@@ -73,7 +73,7 @@ function rateLimited(ip: string): boolean {
   return false;
 }
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
   if (!env.RESEND_API_KEY) {
     return json({ error: "El servicio de soporte no está configurado. Escribinos directamente por correo." }, 503);
   }
@@ -167,4 +167,4 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   return json({ ok: true, id: result.id });
-};
+}
