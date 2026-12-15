@@ -34,15 +34,23 @@ export default function SupportContact() {
           message: String(data.get("message") ?? "").trim(),
         }),
       });
+      const payload = await response.json().catch(() => null);
       if (!response.ok) {
-        const payload = await response.json().catch(() => null);
-        throw new Error(typeof payload?.error === "string" ? payload.error : "No pudimos enviar tu mensaje.");
+        throw new Error(
+          typeof payload?.error === "string"
+            ? payload.error
+            : "No pudimos enviar tu mensaje. Intentá nuevamente o escribinos por correo.",
+        );
       }
       setStatus("sent");
       form.reset();
-    } catch {
+    } catch (submissionError) {
       setStatus("error");
-      setError("El formulario todavía no está habilitado. Podés escribirnos directamente a dxprojectsweb@gmail.com.");
+      setError(
+        submissionError instanceof Error
+          ? submissionError.message
+          : "No pudimos conectar con el servicio de soporte. Escribinos a dxprojectsweb@gmail.com.",
+      );
     }
   }
 
