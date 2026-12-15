@@ -1,0 +1,2 @@
+# Local Cloudflare Pages Functions secret (never commit the real .dev.vars file)
+RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxxx
