@@ -10,7 +10,7 @@ Objetivo: completar los contratos de backend y validaciones antes de integrar el
 - El formulario de soporte está en `app/_components/support-contact.tsx`; envía `POST /api/support/contact`.
 - La Pages Function ya existe en `functions/api/support/contact.ts`, usa Resend y envía a `dxprojectsweb@gmail.com`. No está verificado todavía que el secreto `RESEND_API_KEY` exista en Cloudflare ni que un mensaje real llegue al inbox.
 - La migración de tipos de propiedad ya está aplicada en Supabase. El historial remoto registra versión `20261215003646` (`event_property_types`); el constraint remoto permite exactamente `Casa`, `Departamento`, `PH`, `Terreno`, `Casa eventual` y `Salón de eventos`.
-- La migración versionada en el repo es `supabase/migrations/20261214120000_event_property_types.sql`. Alinear el timestamp/nombre del archivo con el historial remoto antes de cualquier nuevo deploy/migration run; no volver a ejecutar el DDL manualmente.
+- La migración versionada en el repo ahora se llama `supabase/migrations/20261215003646_event_property_types.sql` (solo renombrada, contenido idéntico), alineada con el historial remoto. No volver a ejecutar el DDL manualmente. Detalle y resultados de prueba: `docs/backend-validation.md`.
 - GitHub Actions run #49457187000 para commit `643452a`: lint, build estático y deploy de Cloudflare terminaron exitosamente. Preview confirmado: https://feature-altora-frontend.viventa-salta.pages.dev
 - El workflow ya despliega pushes a `feature/altora-frontend` como Preview y pushes a `main` como Production. PRs validan, pero no despliegan.
 - Los secrets de Cloudflare y Supabase que exige el workflow estaban disponibles para ese deploy exitoso. Esto NO confirma la configuración de `RESEND_API_KEY` en Cloudflare.
@@ -111,3 +111,7 @@ Claude debe revisar cada función, su uso como trigger/RPC, y revocar EXECUTE a 
 - No agregar WhatsApp en esta etapa.
 - No afirmar que soporte está operativo hasta comprobar un correo recibido.
 - No confundir Preview con Production.
+
+## 8. Estado del cierre de backend (15/12/2026)
+
+Ver `docs/backend-validation.md` para cambios, pruebas ejecutadas y pendientes externos. Resumen: función de soporte endurecida y probada con 33 pruebas simuladas; migraciones nuevas de endurecimiento de funciones SECURITY DEFINER e índice (pendientes de aplicar en Supabase tras revisión); más de 90 comprobaciones de RLS y flujos en PostgreSQL local descartable. Siguen pendientes el envío real con Resend y la recepción del correo.
