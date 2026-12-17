@@ -24,6 +24,13 @@ curl -i https://TU-DOMINIO/api/support/contact \
   --data '{"name":"Prueba ALTORA","email":"TU-CORREO","topic":"consulta","message":"Prueba de recepción del formulario de soporte ALTORA."}'
 ```
 
+En PowerShell (Windows):
+
+```powershell
+$body = @{ name="Prueba ALTORA"; email="TU-CORREO"; topic="consulta"; message="Prueba de recepción del formulario de soporte ALTORA." } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "https://TU-DOMINIO/api/support/contact" -ContentType "application/json" -Body $body
+```
+
 Una respuesta HTTP 200 con `{"ok":true,"id":"..."}` indica que Resend aceptó el correo. Confirmar además que el mensaje llegó a `dxprojectsweb@gmail.com` (y revisar spam). Los errores de proveedor se devuelven como 502; falta de secreto, como 503; límite, como 429.
 
 ## Desarrollo local
@@ -37,6 +44,23 @@ Para probar localmente el endpoint, instalar/usar Wrangler y ejecutar Pages Func
 3. Ejecutar Wrangler Pages en modo local apuntando al directorio exportado `out` y a la carpeta `functions`. La forma exacta del comando debe ajustarse a la versión de Wrangler instalada en el proyecto.
 
 No usar credenciales reales en capturas, logs o archivos versionados.
+
+## Códigos de respuesta
+
+| Código | Causa |
+|---|---|
+| 200 | Resend aceptó el correo (`{ok:true,id}`), o honeypot lleno (respuesta silenciosa sin envío) |
+| 400 | JSON inválido, cuerpo que no es un objeto, o validación de campos |
+| 403 | Cabecera `Origin` presente y distinta del host que sirve la función |
+| 405 | Método distinto de POST (`Allow: POST`) |
+| 413 | Cuerpo mayor a 16 KB (declarado o real, también en envíos por fragmentos) |
+| 415 | `Content-Type` no JSON |
+| 429 | Límite por IP |
+| 500 | Error inesperado (respuesta JSON controlada) |
+| 502 | Resend falló, no respondió en 10 s o no devolvió `id` |
+| 503 | Falta `RESEND_API_KEY` |
+
+Los mensajes conservan sus saltos de línea. Cuando Resend rechaza un envío, la función registra solo el estado y el nombre/mensaje del error del proveedor (nunca la clave ni los datos del formulario). Verlo en Cloudflare Pages → Functions → Real-time logs. Un 403 `validation_error` de Resend suele significar que `onboarding@resend.dev` solo puede enviar al correo del titular de la cuenta: verificar un dominio y cambiar `from`.
 
 ## Protección contra abuso
 
