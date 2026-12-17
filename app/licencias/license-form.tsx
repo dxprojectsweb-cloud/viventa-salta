@@ -50,7 +50,7 @@ export default function LicenseForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-2xl border border-[#dce9de] bg-[#f1f8f2] p-6 text-[14px] leading-6 text-[#42664a]">
+      <div role="status" className="rounded-[8px] border border-[#9F233D] bg-[#35101D] p-6 text-[14px] leading-6 text-[#F4EBDD]">
         <strong>¡Gracias!</strong> Recibimos tu consulta y te vamos a responder por correo.
       </div>
     );
@@ -59,7 +59,7 @@ export default function LicenseForm() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-3 sm:grid-cols-2">
       {!isSupabaseConfigured && (
-        <p role="status" className="rounded-lg bg-[#faf5ed] p-3 text-[12px] text-[#846542] sm:col-span-2">
+        <p role="status" className="rounded-lg bg-[#35101D] p-3 text-[12px] text-[#D8B978] sm:col-span-2">
           Vista de presentación: el envío se activa al conectar Supabase.
         </p>
       )}
@@ -76,11 +76,11 @@ export default function LicenseForm() {
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label>No completar este campo<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
-      {status === "error" && <p role="alert" className="rounded-lg bg-[#fff4f3] p-3 text-[12px] text-[#9a3838] sm:col-span-2">{error}</p>}
-      <button type="submit" disabled={status === "sending"} className="rounded-xl bg-[#061A35] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#041328] disabled:opacity-60 sm:col-span-2">
+      {status === "error" && <p role="alert" className="rounded-lg bg-[#35101D] p-3 text-[12px] text-[#F4EBDD] sm:col-span-2">{error}</p>}
+      <button type="submit" disabled={status === "sending"} className="rounded-[7px] bg-[#D8B978] px-4 py-3 text-[13px] font-bold text-white hover:bg-[#C6A45E] disabled:opacity-60 sm:col-span-2">
         {status === "sending" ? "Enviando…" : "Solicitar una demo"}
       </button>
-      <p className="text-[11px] leading-5 text-[#66758A] sm:col-span-2">Usamos estos datos solo para responder tu consulta comercial. Enviar el formulario no genera ninguna obligación para ninguna de las partes.</p>
+      <p className="text-[11px] leading-5 text-[#D8B978] sm:col-span-2">Usamos estos datos solo para responder tu consulta comercial. Enviar el formulario no genera ninguna obligación para ninguna de las partes.</p>
     </form>
   );
 }

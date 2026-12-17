@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "ALTORA — Espacios en otra dimensión",
+  "short_name": "ALTORA",
+  "description": "Descubrí propiedades, espacios y experiencias en Salta.",
+  "lang": "es-AR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#170B10",
+  "theme_color": "#4A1425",
+  "icons": [
+    {
+      "src": "/altora-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

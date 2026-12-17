@@ -24,7 +24,7 @@ create table public.listings (
   title text not null check (char_length(title) between 5 and 100),
   description text not null check (char_length(description) between 10 and 2000),
   operation public.property_operation not null,
-  property_type text not null check (property_type in ('Casa', 'Departamento', 'PH', 'Terreno')),
+  property_type text not null check (property_type in ('Casa', 'Departamento', 'PH', 'Terreno', 'Casa eventual', 'Salón de eventos')),
   price numeric(14, 2) not null check (price > 0),
   currency text not null check (currency in ('ARS', 'USD')),
   bedrooms integer not null default 0 check (bedrooms >= 0),
