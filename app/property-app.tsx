@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type
 import Image from "next/image";
 import type { Session } from "@supabase/supabase-js";
 import type { Database, UserRole } from "@/lib/database.types";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { isSupabaseConfigured, supabase, supabaseConfigProblem } from "@/lib/supabase";
+import { classifySignUp } from "@/lib/signup-outcome";
 import { toggleFavorite, useFavoriteIds } from "./favorites";
 import PwaInstallPrompt from "./pwa-install";
 import ScrollStory from "./_components/scroll-story";
@@ -640,7 +641,7 @@ export default function PropertyApp() {
     setFormError("");
     setNotice("");
     if (!supabase) {
-      setFormError("Las cuentas reales requieren configurar Supabase. Consultá la guía de instalación del proyecto.");
+      setFormError(supabaseConfigProblem ?? "Las cuentas no están activas en este entorno.");
       return;
     }
     const formData = new FormData(event.currentTarget);
@@ -665,24 +666,29 @@ export default function PropertyApp() {
     }
     const phone = String(formData.get("phone") ?? "").trim();
     const publicEmail = String(formData.get("publicEmail") ?? "").trim();
-    const { data, error: signupError } = await supabase.auth.signUp({
+    const signUpResult = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: { full_name: fullName, role, phone, public_email: publicEmail },
+        // El enlace del correo vuelve a este mismo sitio (Preview o produccion). Debe estar en
+        // Supabase > Authentication > URL Configuration > Redirect URLs; si no, Supabase usa el Site URL.
+        emailRedirectTo: `${window.location.origin}/`,
       },
     });
-    if (signupError) {
-      setFormError(`No se pudo crear tu cuenta: ${signupError.message}`);
+    const outcome = classifySignUp(signUpResult);
+    if (outcome.kind === "error") {
+      setFormError(`No se pudo crear tu cuenta: ${outcome.message}`);
       return;
     }
-    if (!data.session) {
-      setAuthOpen(false);
-      setNotice("Te enviamos un correo para confirmar tu cuenta. Revisá tu bandeja de entrada.");
-    } else {
-      setAuthOpen(false);
-      setNotice("Tu cuenta ya está lista.");
+    if (outcome.kind === "already_registered") {
+      setFormError("Ese correo ya tiene una cuenta. Iniciá sesión con tu contraseña.");
+      return;
     }
+    setAuthOpen(false);
+    setNotice(outcome.kind === "confirm_email"
+      ? "Te enviamos un correo para confirmar tu cuenta. Revisá tu bandeja de entrada y la carpeta de spam."
+      : "Tu cuenta ya está lista.");
   }
 
   async function handlePublish(event: FormEvent<HTMLFormElement>) {
@@ -1072,8 +1078,8 @@ export default function PropertyApp() {
           )}
           {!isSupabaseConfigured ? (
             <div className="rounded-xl border border-[#eadfce] bg-[#F6F0E3] p-4 text-[13px] leading-5 text-[#725b3c]">
-              <strong>Las cuentas reales se activan al conectar Supabase.</strong>
-              <p className="mt-1">La guía de configuración está en el README. No guardamos contraseñas en este modo de muestra.</p>
+              <strong>Las cuentas no están activas en este entorno.</strong>
+              <p role="alert" className="mt-1">{supabaseConfigProblem} No se creó ninguna cuenta ni se guardó ninguna contraseña. Avisá al administrador del sitio.</p>
             </div>
           ) : (
             <form onSubmit={handleAuth} className="space-y-3">
