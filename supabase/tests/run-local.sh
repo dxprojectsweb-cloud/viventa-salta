@@ -44,4 +44,23 @@ echo "== 5. Funciones SECURITY DEFINER DESPUES del endurecimiento"
 echo "== 6. Pruebas de flujo y RLS"
 # -o /dev/null oculta las tablas vacias de cada SELECT; los avisos "ok - ..." salen por stderr.
 "${PSQL[@]}" -d "$DB" -o /dev/null -f "$HERE/rls_flows.test.sql" 2>&1 | sed -E 's/^psql:[^ ]+ NOTICE:  ?//'
-exit "${PIPESTATUS[0]}"
+status=${PIPESTATUS[0]}
+[[ "$status" -eq 0 ]] || exit "$status"
+
+# Opcional: probar tambien las PROPUESTAS (supabase/proposals). Aplican solo a esta base descartable.
+if [[ "${WITH_PROPOSALS:-0}" == "1" ]]; then
+  echo "== 7. Propuestas (H1, M1, limites) aplicadas SOLO en la base local"
+  for f in p1_h1_protect_reviews p2_m1_server_created_at p3_abuse_limits_and_bounds; do
+    "${PSQL[@]}" -d "$DB" -f "$SQL/proposals/$f.sql"
+  done
+  echo "-- repetir las propuestas debe ser inocuo (idempotencia)"
+  for f in p1_h1_protect_reviews p2_m1_server_created_at p3_abuse_limits_and_bounds; do
+    "${PSQL[@]}" -d "$DB" -f "$SQL/proposals/$f.sql"
+  done
+  echo "== 8. Regresion: las pruebas base con las propuestas ya aplicadas"
+  regression="$("${PSQL[@]}" -d "$DB" -o /dev/null -f "$HERE/rls_flows.test.sql" 2>&1 | sed -E 's/^psql:[^ ]+ NOTICE:  ?//' || true)"
+  echo "$regression" | grep -cE "^ok - " | sed 's/^/pruebas ok: /'
+  if echo "$regression" | grep -qE "FALLO|ERROR"; then echo "$regression" | grep -E "FALLO|ERROR"; exit 1; fi
+  echo "== 9. Pruebas de las propuestas"
+  "${PSQL[@]}" -d "$DB" -o /dev/null -f "$HERE/proposals.test.sql" 2>&1 | sed -E 's/^psql:[^ ]+ NOTICE:  ?//'
+fi

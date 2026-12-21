@@ -36,6 +36,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Unit tests (auth config and sign-up outcomes)
+        run: npm test
+
       - name: Build static site
         run: npm run build
 
